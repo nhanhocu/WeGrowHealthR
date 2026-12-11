@@ -5,8 +5,8 @@ cff-version: 1.2.0
 message: "If you use WeGrowHealthR, please cite the software as below. To cite the studies whose analyses a flow reproduces, use wgh_references() in R."
 type: software
 title: "WeGrowHealthR: Child Growth Data Analysis, Modelling and Reproducible Workflows"
-version: 1.0.1
-date-released: 2026-10-21
+version: 1.1.0
+date-released: 2026-11-20
 license: GPL-3.0-only
 repository-code: "https://github.com/nhanhocu/WeGrowHealthR"
 url: "https://nhanhocu.github.io/WeGrowHealthR/"
@@ -29,7 +29,9 @@ abstract: >-
   advanced companion. The package covers data cleaning, WHO and CDC z-scores
   and nutritional status, prevalence and trends, mixed-model trajectories,
   SITAR growth curves, quantile regression and linear quantile mixed models,
-  conditional growth references, functional phenotypes, multistate models,
+  conditional growth references, individual growth monitoring (conditional
+  SDS gain, thrive lines, adaptive charts), functional phenotypes, multistate
+  and hidden Markov models of weight-status transitions,
   prediction benchmarks with SHAP explanations, reproducible parallel
   computing and a simulation engine for teaching cohorts with known truth.
 identifiers:

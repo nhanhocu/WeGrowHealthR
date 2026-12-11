@@ -42,7 +42,10 @@ frozen and attached to the GitHub release of the package
 gets identical numbers whatever their R version. The file is downloaded
 and its checksum verified by default. When offline, or when \code{url = NULL},
 the function regenerates the same cohort locally (which gives identical
-data on the same R version).
+measurements on the same R version). Since version 1.1.0, the z-scores of
+the few visits within days of the second and fifth birthdays follow the
+corrected WHO length and height switch, so they can differ from the
+frozen file, made with version 1.0.1, by up to 0.13.
 }
 \details{
 The download is written to a temporary file first and only moved to

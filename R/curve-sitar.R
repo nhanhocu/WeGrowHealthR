@@ -6,7 +6,7 @@
 #' `sitar::sitar()`, keeping every warning and returning `NULL` with the
 #' error message rather than stopping, so competing specifications can be
 #' compared (as `fit_sitar_safe()` did in the analysis code of Ho et al.
-#' 2026, medRxiv 2026.07.26.26358986). Diagnostics are attached.
+#' 2026, Front Endocrinol 17:1965300). Diagnostics are attached.
 #'
 #' @param x Growth data with `id` (or `pid`), `age` and `height`.
 #' @param df Degrees of freedom of the mean spline.
@@ -115,7 +115,7 @@ print.wgh_sitar <- function(x, ...) {
 #' \deqn{APHV_i = x_0 + b_0 + b_i + (APHV - x_0 - b_0) e^{-c_i}, \quad PHV_i = PHV e^{c_i},}
 #' where \eqn{x_0} is the age offset and \eqn{b_0} the fixed timing effect.
 #' This replaces both the per-child prediction loop of Book 1 Chapter 9 and
-#' the approximation `APHV + b_i` used in the original code of the SITAR pubertal spurt study (Ho et al. 2026, medRxiv 2026.07.26.26358986), which ignores
+#' the approximation `APHV + b_i` used in the original code of the SITAR pubertal spurt study (Ho et al. 2026, Front Endocrinol 17:1965300), which ignores
 #' intensity. Nothing is ever substituted when extraction fails: the
 #' function stops with an error.
 #'
@@ -157,14 +157,14 @@ wgh_aphv <- function(fit, age_range = NULL) {
 #' Returns each child's size, timing and intensity with individual APHV and
 #' PHV and with labels that state the direction of each effect. In SITAR a
 #' negative `b` means earlier timing and a positive `c` means a faster, more
-#' intense spurt. (The original code of the SITAR pubertal spurt study (Ho et al. 2026, medRxiv 2026.07.26.26358986) labelled negative `c` as a fast
+#' intense spurt. (The original code of the SITAR pubertal spurt study (Ho et al. 2026, Front Endocrinol 17:1965300) labelled negative `c` as a fast
 #' spurt; use `legacy_c_labels = TRUE` only to reproduce that output.)
 #'
 #' @param fit A `wgh_sitar` object.
 #' @param early_cut Timing (years relative to the population) below which a
 #'   child is labelled early.
 #' @param legacy_c_labels Reproduce the labelling of `c` in the original
-#'   analysis code of Ho et al. (2026, medRxiv 2026.07.26.26358986).
+#'   analysis code of Ho et al. (2026, Front Endocrinol 17:1965300).
 #' @return A tibble with one row per child.
 #' @examplesIf rlang::is_installed("sitar")
 #' \donttest{
@@ -195,7 +195,7 @@ wgh_sitar_effects <- function(fit, early_cut = 0, legacy_c_labels = FALSE) {
 #' Counts children and visits in half-year bins and reports the first age
 #' (after the peak density) at which the number of children falls below a
 #' share of its peak. Mean curves are unreliable beyond that age and the
-#' package trims velocity plots there (Ho et al. 2026, medRxiv 2026.07.26.26358986).
+#' package trims velocity plots there (Ho et al. 2026, Front Endocrinol 17:1965300).
 #' @param x Growth data.
 #' @param by Grouping column (default `"sex"`).
 #' @param bin Bin width in years.
@@ -227,7 +227,7 @@ wgh_age_density <- function(x, by = "sex", bin = 0.5, share = 0.10) {
 #' Check SITAR random effects for non-identifiability
 #'
 #' Flags a model when any pair of random effects is correlated beyond a
-#' threshold. In the SITAR pubertal spurt study (Ho et al. 2026, medRxiv 2026.07.26.26358986) an extended SITAR model fitted well but its `c`
+#' threshold. In the SITAR pubertal spurt study (Ho et al. 2026, Front Endocrinol 17:1965300) an extended SITAR model fitted well but its `c`
 #' and `d` effects correlated at 0.998, and it reversed which girls were
 #' early maturers. The check works on both `sitar` and plain `nlme` objects
 #' (the original helper silently returned "cannot evaluate" for nlme).
@@ -299,7 +299,7 @@ wgh_sitar_diagnostics <- function(fit, tail_start = NULL) {
 #' Choose between competing SITAR specifications with a written rule
 #'
 #' Fits the candidate specifications and applies the selection rule of Ho et
-#' al. (2026, medRxiv 2026.07.26.26358986): a model is acceptable only if it
+#' al. (2026, Front Endocrinol 17:1965300): a model is acceptable only if it
 #' converged, its mean velocity stays above `velocity_tol` in the
 #' late-adolescent tail, its random effects are identifiable and its residual
 #' error is no more than twice that of the best candidate. The first acceptable candidate is kept unless
@@ -384,7 +384,7 @@ print.wgh_sitar_selection <- function(x, ...) {
 #' Bootstrap confidence intervals for population APHV and PHV
 #'
 #' Resamples children (all their visits together), refits the SITAR model
-#' and recomputes APHV and PHV. This is a real cluster bootstrap. The SITAR pubertal spurt study (Ho et al. 2026, medRxiv 2026.07.26.26358986)
+#' and recomputes APHV and PHV. This is a real cluster bootstrap. The SITAR pubertal spurt study (Ho et al. 2026, Front Endocrinol 17:1965300)
 #' script labelled as a bootstrap CI an interval computed as the population
 #' estimate plus or minus 1.96 times SD(individual APHV) divided by the square
 #' root of n, which treats the spread of individual timing as sampling error;

@@ -5,7 +5,7 @@
        Female = d[d$sex == "Female" & d$age >= 6 & d$age <= 16, ])
 }
 
-#' Flow: the pubertal growth spurt by SITAR (Ho et al. 2026, medRxiv 2026.07.26.26358986)
+#' Flow: the pubertal growth spurt by SITAR (Ho et al. 2026, Front Endocrinol 17:1965300)
 #'
 #' Age-density check, a SITAR model for boys (6 to 18 years) and a
 #' rule-based choice between three female specifications (6 to 16 years,
@@ -31,6 +31,7 @@
 #' # (such as growdat2_mini) the girls' model is barely identifiable and slow.
 #' long <- wgh_simulate(2500, seed = 1, years = 2012:2025, missing_years = integer(),
 #'                      dropout = c(intercept = -4, age = 0), entry_first_prob = 0.9,
+#'                      site_open = c(Site1 = 2012, Site2 = 2012, Site3 = 2012),
 #'                      style = "book2")$visits
 #' rep <- wgh_flow_pubertal_spurt(long, mode = "dev")
 #' rep
@@ -109,7 +110,7 @@ wgh_flow_pubertal_spurt <- function(x = NULL, mode = NULL, ci_B = NULL, select_f
     ggplot2::geom_violin(alpha = 0.6) + ggplot2::geom_boxplot(width = 0.15, outlier.shape = NA) +
     ggplot2::facet_wrap(~sex, scales = "free_y") + scale_fill_wgh_sex() + theme_wgh(legend = "none") +
     ggplot2::labs(x = "Prepubertal BMI category", y = "Individual APHV (years)")
-  rep <- wgh_report("Pubertal growth spurt by SITAR (Ho et al. 2026, medRxiv 2026.07.26.26358986)", tabs, figs, mods, diag, sample_flow = fl,
+  rep <- wgh_report("Pubertal growth spurt by SITAR (Ho et al. 2026, Front Endocrinol 17:1965300)", tabs, figs, mods, diag, sample_flow = fl,
                    settings = list(mode = wgh_mode(), ci_B = ci_B), note = if (fd$simulated) .sim_note else NULL)
   rep$data <- d
   rep
@@ -228,6 +229,7 @@ wgh_flow_height_prediction <- function(x = NULL, mode = NULL, spurt = NULL, n_ch
 #' # (such as growdat2_mini) the girls' model is barely identifiable and slow.
 #' long <- wgh_simulate(2500, seed = 1, years = 2012:2025, missing_years = integer(),
 #'                      dropout = c(intercept = -4, age = 0), entry_first_prob = 0.9,
+#'                      site_open = c(Site1 = 2012, Site2 = 2012, Site3 = 2012),
 #'                      style = "book2")$visits
 #' spurt <- wgh_flow_pubertal_spurt(long, mode = "dev")
 #' rep <- wgh_flow_velocity_distribution(long, mode = "dev", spurt = spurt)
@@ -296,6 +298,7 @@ wgh_flow_velocity_distribution <- function(x = NULL, mode = NULL, spurt = NULL) 
 #' # (such as growdat2_mini) the girls' model is barely identifiable and slow.
 #' long <- wgh_simulate(2500, seed = 1, years = 2012:2025, missing_years = integer(),
 #'                      dropout = c(intercept = -4, age = 0), entry_first_prob = 0.9,
+#'                      site_open = c(Site1 = 2012, Site2 = 2012, Site3 = 2012),
 #'                      style = "book2")$visits
 #' spurt <- wgh_flow_pubertal_spurt(long, mode = "dev")
 #' rep <- wgh_flow_spurt_duration(long, mode = "dev", spurt = spurt)
@@ -377,6 +380,7 @@ wgh_flow_spurt_duration <- function(x = NULL, mode = NULL, spurt = NULL, seed = 
 #' # (such as growdat2_mini) the girls' model is barely identifiable and slow.
 #' long <- wgh_simulate(2500, seed = 1, years = 2012:2025, missing_years = integer(),
 #'                      dropout = c(intercept = -4, age = 0), entry_first_prob = 0.9,
+#'                      site_open = c(Site1 = 2012, Site2 = 2012, Site3 = 2012),
 #'                      style = "book2")$visits
 #' spurt <- wgh_flow_pubertal_spurt(long, mode = "dev")
 #' rep <- wgh_flow_growth_phenotypes(long, mode = "dev", spurt = spurt, G = 2:4)

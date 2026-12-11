@@ -37,9 +37,10 @@ library(WeGrowHealthR)
 wgh_config("dev")
 #> WeGrowHealthR run mode: dev
 long <- wgh_simulate(8000, seed = 7, years = 2012:2025, missing_years = integer(),
-                     dropout = c(intercept = -4, age = 0), entry_first_prob = 0.9)$visits
+                     dropout = c(intercept = -4, age = 0), entry_first_prob = 0.9,
+                     site_open = c(Site1 = 2012, Site2 = 2012, Site3 = 2012))$visits
 length(unique(long$pid))
-#> [1] 5664
+#> [1] 7589
 ```
 
 ## 1. Summarising trajectories with functional PCA
@@ -58,17 +59,17 @@ We use girls here, whose pubertal timing varies more.
 girls <- long[long$sex == "Female", ]
 fp <- wgh_fpca(girls, age_range = c(5, 18))
 fp$fve
-#> [1] 0.6560494 0.9310798 0.9989827
+#> [1] 0.7657846 0.9575546
 head(fp$scores)
-#> # A tibble: 6 x 5
-#>   id      sex      fpc1     fpc2   fpc3
-#>   <chr>   <fct>   <dbl>    <dbl>  <dbl>
-#> 1 C000001 Female  2.45   0.337    0.472
-#> 2 C000008 Female -0.174 -1.09    -1.11 
-#> 3 C000013 Female -1.20   0.829    0.133
-#> 4 C000021 Female -2.93  -0.214    1.02 
-#> 5 C000029 Female  3.15   0.00437  0.365
-#> 6 C000031 Female -0.725 -2.13    -0.910
+#> # A tibble: 6 x 4
+#>   id      sex      fpc1     fpc2
+#>   <chr>   <fct>   <dbl>    <dbl>
+#> 1 C000001 Female  2.79   1.16   
+#> 2 C000008 Female  0.846 -1.64   
+#> 3 C000013 Female -1.46   0.217  
+#> 4 C000017 Female  4.93  -0.00727
+#> 5 C000021 Female -3.66   1.87   
+#> 6 C000027 Female  0.228  0.667
 ```
 
 `fve` is the cumulative share of variance explained by the components. The
@@ -84,17 +85,17 @@ measures (`vignette("growth-curves")`).
 
 ```r
 fit <- wgh_fit_sitar(girls, df = 4, age_range = c(6, 16))
-#> SITAR fitted to a random 1000 of 1203 children (run mode "dev").
+#> SITAR fitted to a random 1000 of 1968 children (run mode "dev").
 eff <- wgh_sitar_effects(fit)
 feat <- merge(fp$scores, eff[, c("id", "a", "b", "c")], by = "id")
 head(feat)
-#>        id    sex       fpc1         fpc2       fpc3          a          b           c
-#> 1 C000008 Female -0.1740718 -1.089256578 -1.1064218   6.725747  1.3993209 -0.15715992
-#> 2 C000021 Female -2.9321896 -0.213685529  1.0236519 -11.742932 -1.0800851  0.08992150
-#> 3 C000029 Female  3.1490619  0.004374539  0.3645803   5.000962 -0.1378443  0.09131556
-#> 4 C000031 Female -0.7251193 -2.134537897 -0.9103852   7.568388  1.7988658 -0.11386548
-#> 5 C000043 Female -0.8042063  0.378626049  0.2431304  -3.450238 -0.2361255  0.03392146
-#> 6 C000049 Female  2.3671544 -0.260595558  0.1161995   5.126203  0.1124899  0.02968320
+#>        id    sex       fpc1        fpc2           a          b           c
+#> 1 C000017 Female  4.9308331 -0.00727202   7.3909017 -0.2567650 -0.04087735
+#> 2 C000021 Female -3.6604780  1.87021445 -11.5698956 -1.2945864  0.15728265
+#> 3 C000027 Female  0.2281664  0.66711429  -1.6574648 -0.5521594  0.04899438
+#> 4 C000038 Female -1.5490071 -1.01155224  -0.6698238  0.4295289 -0.04279971
+#> 5 C000039 Female -0.8300285 -1.20802254   2.9945717  0.8792443 -0.04182023
+#> 6 C000043 Female -0.4380622  0.31433912  -2.2522381 -0.4035887  0.03298134
 ```
 
 ## 3. Clustering
@@ -112,24 +113,24 @@ SITAR size `a` is left out because `fpc1` already describes overall level.
 ```r
 cl <- wgh_name_phenotypes(wgh_cluster(feat, vars = c("fpc1", "fpc2", "b", "c"), G = 1:8))
 cl
-#> <wgh_phenotypes>: 5 clusters (VVV) chosen by BIC for 868 children
+#> <wgh_phenotypes>: 5 clusters (VVV) chosen by BIC for 915 children
 #> 
-#>        Late, slow           Average Tall, early, fast         Average 1      Late, slow 1 
-#>              30.1              21.7              20.5              20.4               7.4
+#> Early, fast        Slow     Average   Average 1  Late, slow 
+#>        20.3        23.7        32.0        12.7        11.3
 cl$centroids
 #> # A tibble: 5 x 7
-#>   cluster name               share   fpc1   fpc2       b       c
-#>     <dbl> <chr>              <dbl>  <dbl>  <dbl>   <dbl>   <dbl>
-#> 1       1 Late, slow        0.301  -0.338 -0.966  0.865  -0.793 
-#> 2       2 Average           0.217  -0.261 -0.170 -0.483   0.223 
-#> 3       3 Tall, early, fast 0.205   0.807  0.981 -0.974   1.22  
-#> 4       4 Average 1         0.204  -0.135  0.484 -0.0520 -0.0210
-#> 5       5 Late, slow 1      0.0737  0.274  0.374  0.746  -0.748
+#>   cluster name        share    fpc1   fpc2       b      c
+#>     <dbl> <chr>       <dbl>   <dbl>  <dbl>   <dbl>  <dbl>
+#> 1       1 Early, fast 0.203  0.477   1.24  -0.976   1.29 
+#> 2       2 Slow        0.237 -0.157  -0.679  0.482  -0.787
+#> 3       3 Average     0.320 -0.0207  0.232 -0.368   0.230
+#> 4       4 Average 1   0.127 -0.450   0.129 -0.0916 -0.210
+#> 5       5 Late, slow  0.113  0.0353 -1.62   1.90   -1.09
 ```
 
-The centroids are in standard deviation units. A phenotype named "Tall,
-early, fast" has a high `fpc1`, a negative timing `b` and a positive
-intensity `c`. Clusters close to the mean on every feature are called
+The centroids are in standard deviation units. A phenotype named "Early,
+fast" has a negative timing `b` and a positive intensity `c`, and its name
+would start with "Tall" if its `fpc1` were also high. Clusters close to the mean on every feature are called
 "Average" and numbered.
 
 
@@ -158,25 +159,25 @@ split.
 st <- wgh_cluster_stability(cl, B = 20)
 attr(st, "summary")
 #>      median  lower.2.5% upper.97.5% 
-#>   0.3947005   0.1902214   0.5457367
+#>   0.3877381   0.2560581   0.6939191
 wgh_cluster_neighbours(cl)
 #> $G4
 #>         neighbour
 #> original   1   2   3   4
-#>        1  96   4 123  38
-#>        2   2  23 160   3
-#>        3   1 161   7   9
-#>        4   0   1   3 173
-#>        5  45   7   3   9
+#>        1 149   2  35   0
+#>        2   1 131  37  48
+#>        3  41 244   6   2
+#>        4   1  35  77   3
+#>        5   0   3   0 100
 #> 
 #> $G6
 #>         neighbour
 #> original   1   2   3   4   5   6
-#>        1  40  42   0   6  81  92
-#>        2   0 171   0   0  17   0
-#>        3   1   2 158   5  12   0
-#>        4   0   1   0 169   7   0
-#>        5  28   7   3  11   0  15
+#>        1 141   0  41   2   2   0
+#>        2   0  45   3   2 167   0
+#>        3   0  83 203   2   5   0
+#>        4   0   4   5 107   0   0
+#>        5   0  10   0   1  11  81
 ```
 
 `wgh_validate_phenotypes()` checks the phenotypes against characteristics
@@ -192,8 +193,8 @@ wgh_validate_phenotypes(cl, pre, c("pre_cat", "site"))$tests
 #> # A tibble: 2 x 4
 #>   covariate    LR    df p_value
 #>   <chr>     <dbl> <dbl>   <dbl>
-#> 1 pre_cat   23.5      8 0.00281
-#> 2 site       6.59     8 0.582
+#> 1 pre_cat   16.3      8  0.0381
+#> 2 site       6.97     8  0.539
 ```
 
 A small p-value for prepubertal BMI, as here, means the phenotypes differ in
@@ -215,21 +216,20 @@ names(late) <- c("id", "haz_late", "baz_late")
 late$ow_ob_late <- as.integer(late$baz_late > 1)
 wgh_link_outcome(cl, late, "haz_late", B = 50)
 #> # A tibble: 4 x 4
-#>   term                       estimate  lower  upper
-#>   <chr>                         <dbl>  <dbl>  <dbl>
-#> 1 phenotypeLate, slow          0.718   0.585 0.891 
-#> 2 phenotypeAverage            -0.175  -0.366 0.0275
-#> 3 phenotypeTall, early, fast   0.486   0.241 0.804 
-#> 4 phenotypeLate, slow 1        0.0975 -0.110 0.352
+#>   term                 estimate  lower  upper
+#>   <chr>                   <dbl>  <dbl>  <dbl>
+#> 1 phenotypeEarly, fast   0.0355 -0.244  0.578
+#> 2 phenotypeSlow          0.282   0.179  0.441
+#> 3 phenotypeAverage 1    -0.306  -0.479 -0.142
+#> 4 phenotypeLate, slow    0.947   0.843  1.09
 wgh_link_outcome(cl, late, "ow_ob_late", B = 50)
-#> Warning: Fewer than 5 outcome events in phenotype(s) Average, Late, slow 1: estimates are unstable.
 #> # A tibble: 4 x 7
-#>   term                       estimate   lower upper odds_ratio     or_lower or_upper
-#>   <chr>                         <dbl>   <dbl> <dbl>      <dbl>        <dbl>    <dbl>
-#> 1 phenotypeLate, slow         -0.330   -0.772 0.212      0.719 0.462            1.24
-#> 2 phenotypeAverage            -0.0889 -12.9   0.871      0.915 0.00000259       2.39
-#> 3 phenotypeTall, early, fast   1.80     0.677 3.11       6.04  1.97            22.5 
-#> 4 phenotypeLate, slow 1       -0.736  -16.2   1.26       0.479 0.0000000896     3.52
+#>   term                 estimate  lower   upper odds_ratio or_lower or_upper
+#>   <chr>                   <dbl>  <dbl>   <dbl>      <dbl>    <dbl>    <dbl>
+#> 1 phenotypeEarly, fast    0.896  0.203  1.73        2.45     1.23     5.66 
+#> 2 phenotypeSlow          -0.147 -0.553  0.373       0.863    0.575    1.45 
+#> 3 phenotypeAverage 1      0.126 -0.454  0.716       1.13     0.635    2.05 
+#> 4 phenotypeLate, slow    -0.495 -1.08  -0.0356      0.610    0.340    0.965
 ```
 
 The largest phenotype is the reference. For a continuous outcome
@@ -333,11 +333,11 @@ attr(fm, "by_band")[attr(fm, "by_band")$error_sd_cm == 1, ]
 #> # A tibble: 5 x 5
 #>   error_sd_cm from_band n_transitions observed_moves_pct false_moves_pct
 #>         <dbl> <fct>             <int>              <dbl>           <dbl>
-#> 1           1 Very low           1932               40.5            51.3
-#> 2           1 Low                3918               46.8            60.1
+#> 1           1 Very low           1931               40.4            51.2
+#> 2           1 Low                3919               46.8            60.1
 #> 3           1 Middle            20104               17.6            53.0
 #> 4           1 High               6810               45.1            53.6
-#> 5           1 Very high          4290               28.5            53.8
+#> 5           1 Very high          4290               28.5            53.7
 ```
 
 `false_moves_pct` is the share of observed band changes in which the
@@ -498,8 +498,8 @@ round(hm$misclassification, 3)
 
 ```r
 spurt <- wgh_flow_pubertal_spurt(long)
-#> SITAR fitted to a random 1000 of 1433 children (run mode "dev").
-#> SITAR fitted to a random 1000 of 1203 children (run mode "dev").
+#> SITAR fitted to a random 1000 of 2245 children (run mode "dev").
+#> SITAR fitted to a random 1000 of 1968 children (run mode "dev").
 pheno <- wgh_flow_growth_phenotypes(long, spurt = spurt)
 pheno
 #> 
@@ -514,21 +514,19 @@ pheno$tables$stability
 #> # A tibble: 2 x 6
 #>   sex        G model ari_median ari_lower ari_upper
 #>   <chr>  <int> <chr>      <dbl>     <dbl>     <dbl>
-#> 1 Male       4 EVV        0.567     0.195     0.754
-#> 2 Female     5 VVV        0.420     0.178     0.548
+#> 1 Male       3 EVV        0.603     0.250     0.820
+#> 2 Female     5 VVV        0.370     0.260     0.509
 outcomes <- wgh_flow_phenotype_outcomes(long, phenotypes = pheno)
-#> Warning: Fewer than 5 outcome events in phenotype(s) Average, Late, slow 1: estimates are unstable.
 outcomes$tables$phenotype_outcome
-#> # A tibble: 7 x 8
-#>   sex    term                       estimate   lower   upper odds_ratio    or_lower or_upper
-#>   <chr>  <chr>                         <dbl>   <dbl>   <dbl>      <dbl>       <dbl>    <dbl>
-#> 1 Male   phenotypeAverage            -0.625   -1.41  -0.139       0.535 0.245          0.870
-#> 2 Male   phenotypeLate               -0.822  -14.4   -0.165       0.440 0.000000547    0.848
-#> 3 Male   phenotypeAverage 1           0.581   -0.298  0.745       1.79  0.742          2.11 
-#> 4 Female phenotypeLate, slow         -0.372   -0.801 -0.0286      0.689 0.449          0.972
-#> 5 Female phenotypeAverage            -0.0145  -1.10   0.895       0.986 0.333          2.45 
-#> 6 Female phenotypeTall, early, fast   1.73     1.21   3.39        5.65  3.35          29.8  
-#> 7 Female phenotypeLate, slow 1       -0.829  -15.5    0.614       0.436 0.000000188    1.85
+#> # A tibble: 6 x 8
+#>   sex    term                 estimate   lower  upper odds_ratio or_lower or_upper
+#>   <chr>  <chr>                   <dbl>   <dbl>  <dbl>      <dbl>    <dbl>    <dbl>
+#> 1 Male   phenotypeEarly, fast    0.231 -0.0979  0.771      1.26     0.907    2.16 
+#> 2 Male   phenotypeAverage        0.182  0.182   0.611      1.20     1.20     1.84 
+#> 3 Female phenotypeEarly, fast    0.887  0.904   1.37       2.43     2.47     3.94 
+#> 4 Female phenotypeSlow          -0.144 -0.366   0.127      0.866    0.693    1.14 
+#> 5 Female phenotypeAverage 1      0.293  0.199   0.997      1.34     1.22     2.71 
+#> 6 Female phenotypeLate, slow    -0.459 -0.559  -0.153      0.632    0.572    0.858
 canal <- wgh_flow_canalization(v)
 #> boundary (singular) fit: see help('isSingular')
 canal
@@ -560,7 +558,7 @@ plot(pheno, "fig_phenotypes_female")
 <img src="figures/pheno-flow-phenotypes-1.png" alt="Mean HAZ trajectory of each phenotype in girls"  />
 </div>
 
-In the simulated girls, the tall, early and fast phenotype has higher odds
+In the simulated girls, the early, fast phenotype has higher odds
 of overweight or obesity in late adolescence than the reference phenotype,
 the kind of link examined on the growth side of [2]. With your own data, pass
 the outcome table as `outcome_data` (one row per child with `id` and the

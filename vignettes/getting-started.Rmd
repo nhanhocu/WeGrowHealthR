@@ -340,7 +340,7 @@ wgh_config(old)
 * `vignette("prediction")`: predicting late-adolescent height and
   explaining predictions.
 * `vignette("simulated-data")` and `vignette("reproducing-the-program")`,
-  which runs all 14 study flows.
+  which runs all 15 study flows.
 * `vignette("parallel-computing")`: running bootstraps, quantile grids and
   cross-validation on several cores with identical results.
 

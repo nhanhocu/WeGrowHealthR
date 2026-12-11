@@ -20,7 +20,13 @@ The package is separate from the WeGrow-Health mobile application.
 
 ## Installation
 
-From GitHub:
+The released version from CRAN:
+
+```r
+install.packages("WeGrowHealthR")
+```
+
+The development version from GitHub, which may be ahead of CRAN:
 
 ``` r
 # install.packages("remotes")
@@ -31,7 +37,7 @@ From a release tarball downloaded from the [releases
 page](https://github.com/nhanhocu/WeGrowHealthR/releases):
 
 ``` r
-install.packages("WeGrowHealthR_1.0.1.tar.gz", repos = NULL, type = "source")
+install.packages("WeGrowHealthR_1.1.0.tar.gz", repos = NULL, type = "source")
 ```
 
 Parallel computing needs the package installed (not loaded with
@@ -53,7 +59,7 @@ Computing time depends on the run mode set with `wgh_config()`: `"dev"`
 (subsamples and few bootstrap replicates, for trying things out),
 `"analysis"` and `"publication"` (full data and replicates). On a 2-core
 laptop in `"dev"` mode most flows take under a minute, the SITAR flows a
-few minutes, and all 14 flows together about 10 minutes. In
+few minutes, and all 15 flows together about 12 minutes. In
 `"publication"` mode on a full cohort, bootstraps of SITAR and quantile
 mixed models can take hours. Use `wgh_parallel()` to spread them over
 several cores.
@@ -84,7 +90,7 @@ wgh_export(spurt, "pubertal_spurt_results")        # Excel tables, TIFF and PDF 
 | Layer | Content |
 |----|----|
 | Foundation | `wgh_data()` data contract (ages from dates or recorded ages), run modes (`wgh_config()`), `wgh_sample_flow()` attrition tracking, `theme_wgh()` and `wgh_plot_options()` for every plot, export and reproducibility bundles |
-| Modules | Cleaning, WHO and CDC z-scores and percentiles, false band moves from measurement error, quantile random forests, paired score comparisons, prevalence and trends, mixed-model trajectories, SITAR and the pubertal spurt, quantile regression and LQMM, dispersion, conditional references, functional phenotypes, states and multistate models, prediction benchmarks, SHAP, mediation |
+| Modules | Cleaning, WHO and CDC z-scores and percentiles, false band moves from measurement error, quantile random forests, paired score comparisons, prevalence and trends, mixed-model trajectories, SITAR and the pubertal spurt, quantile regression and LQMM, dispersion, conditional references, individual monitoring (conditional SDS gain, thrive lines, adaptive charts, curve matching), functional phenotypes, states and multistate models, weight-status transitions with misclassification, landmark risk charts, prediction benchmarks, SHAP, mediation |
 | Flows | One function per study (`wgh_flow_*()`) returning every table and figure as a `wgh_report` |
 | Pipeline | `wgh_use_pipeline()` writes a `targets` pipeline that chains the flows |
 | Parallel computing | `wgh_parallel()` runs bootstraps, quantile grids and cross-validation folds on several cores, with identical results whatever the number of workers |
@@ -93,11 +99,11 @@ wgh_export(spurt, "pubertal_spurt_results")        # Excel tables, TIFF and PDF 
 | Study | Flow |
 |----|----|
 | Secular trends, prevalence and regional differences (Ho et al. 2026, Sci Rep 16:7515) | `wgh_flow_secular_trends()` |
-| Stunting, thinness, obesity and double burden (Ho et al. 2026, medRxiv 2026.07.26.26358982) | `wgh_flow_malnutrition_trends()` |
+| Stunting, thinness, obesity and double burden (Ho et al. 2027, J Prev Med Public Health, in press) | `wgh_flow_malnutrition_trends()` |
 | Prepubertal BMI and height trajectory (Ho et al. 2026, medRxiv 2026.07.26.26358003) | `wgh_flow_index_trajectory()` |
-| Pubertal growth spurt by SITAR (Ho et al. 2026, medRxiv 2026.07.26.26358986) | `wgh_flow_pubertal_spurt()` |
+| Pubertal growth spurt by SITAR (Ho et al. 2026, Front Endocrinol 17:1965300) | `wgh_flow_pubertal_spurt()` |
 | Late-adolescent height prediction (Ho 2026, manuscript under review) | `wgh_flow_height_prediction()` |
-| BMI and the height-for-age distribution (Ho 2026, medRxiv 2026.09.08.26362487) | `wgh_flow_distributional_height()` |
+| BMI and the height-for-age distribution (Ho 2026, Sci Rep, in press) | `wgh_flow_distributional_height()` |
 | Pubertal growth velocity distribution (Ho 2026, medRxiv 2026.09.04.26362313) | `wgh_flow_velocity_distribution()` |
 | Duration of the pubertal spurt (Ho 2026, medRxiv 2026.09.09.26362696) | `wgh_flow_spurt_duration()` |
 | Peri-pubertal growth phenotypes (Ho 2026, medRxiv 2026.09.05.26362315) | `wgh_flow_growth_phenotypes()` |
@@ -106,6 +112,7 @@ wgh_export(spurt, "pubertal_spurt_results")        # Excel tables, TIFF and PDF 
 | Growth inequality over age and BMI (Ho 2026, manuscript under review) | `wgh_flow_growth_inequality()` |
 | Growth phenotypes and later health, growth side (Ho 2026, manuscript in preparation) | `wgh_flow_phenotype_outcomes()` |
 | Explainable individualized growth prediction (Ho 2026, manuscript under review) | `wgh_flow_explain_prediction()` |
+| Incidence, persistence and remission of overweight and obesity (Ho 2026, manuscript under review) | `wgh_flow_weight_transitions()` |
 
 Full citations: `wgh_references(format = "text")`.
 

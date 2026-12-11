@@ -79,10 +79,26 @@ They do not reproduce published numbers, and they are not findings.
 for teaching simulation and for known-truth exercises.
 }
 }
+\section{Long follow-up}{
+
+The sites of both presets open in 2018 (\code{site_open}), so setting
+\code{years = 2012:2025} alone adds no visits before 2018. For a cohort
+followed for 14 school years, which prediction and pubertal spurt
+analyses need, set \code{site_open} too:
+\code{wgh_simulate(..., years = 2012:2025, site_open = c(Site1 = 2012, Site2 = 2012, Site3 = 2012))}.
+A message says so when \code{years} starts before a site opens and
+\code{site_open} is not given.
+}
+
 \examples{
 sim <- wgh_simulate(2000, seed = 1)
 sim
 head(sim$visits)
+
+# 14 school years of follow-up: open the sites in 2012 as well
+long <- wgh_simulate(2000, seed = 1, years = 2012:2025, missing_years = integer(),
+                     site_open = c(Site1 = 2012, Site2 = 2012, Site3 = 2012))
+range(long$visits$yearvisit)
 }
 \seealso{
 \code{\link[=wgh_preset]{wgh_preset()}}, \code{\link[=wgh_add_messiness]{wgh_add_messiness()}}, \code{\link[=wgh_truth_check]{wgh_truth_check()}},

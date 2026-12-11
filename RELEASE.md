@@ -2,6 +2,28 @@
 
 Not part of the built package (listed in `.Rbuildignore`).
 
+## Order for the 1.1.0 update (after CRAN has accepted 1.0.1)
+
+Prepared 20 November 2026 on branch `release-1.1.0`. Done on Linux: full
+tests with `NOT_CRAN=true` and the integration tests, `R CMD check
+--as-cran`, the two new vignettes and the four precomputed vignettes whose
+cohorts now set `site_open`.
+
+1. Wait for CRAN to accept 1.0.1. Tag it on `master` (`v1.0.1`) and
+   create the GitHub release, so Zenodo archives the accepted version.
+2. Merge `release-1.1.0` into `master` and push. Wait for R-CMD-check (5
+   systems) and pkgdown, then run the integration workflow by hand.
+3. `urlchecker::url_check()`, then `devtools::check_win_devel()` and
+   `devtools::check_mac_release()`. Fill the RESULT placeholders in
+   `cran-comments.md`.
+4. Submit with `devtools::submit_cran()` and confirm the e-mail. CRAN asks
+   that updates come no more often than every one to two months, so leave
+   about a month after the acceptance of 1.0.1 unless a fix is urgent.
+5. After acceptance: set `date-released` in `CITATION.cff`, tag `v1.1.0`
+   and create the GitHub release with the 1.1.0 section of `NEWS.md`. The
+   frozen growdat2 stays attached to `v1.0.1` (`R/zzz.R` points there), so
+   do not move or delete that release.
+
 ## Order for the first CRAN submission (version 1.0.1)
 
 Done on Linux (22 October 2026): R CMD check --as-cran with all suggested
@@ -48,7 +70,7 @@ example in a fresh library, spelling of documentation and vignettes.
 | Level | What it shows | How to run it | CI |
 |---|---|---|---|
 | 1. Package checks | Installation, namespace, documentation, examples, unit and validation tests | `R CMD build .` then `R CMD check --as-cran WeGrowHealthR_x.y.z.tar.gz` | `R-CMD-check.yaml`, every push, Linux (devel, release, oldrel), Windows, macOS |
-| 2. Integration checks | All 14 flows run end to end with models and outputs checked, SITAR recovery and selection, sequential against parallel equality | `NOT_CRAN=true WGH_INTEGRATION=true Rscript -e 'devtools::test()'` with the package installed | `integration.yaml`, weekly, on demand and on every `v*` tag, on the three systems |
+| 2. Integration checks | All 15 flows run end to end with models and outputs checked, SITAR recovery and selection, sequential against parallel equality | `NOT_CRAN=true WGH_INTEGRATION=true Rscript -e 'devtools::test()'` with the package installed | `integration.yaml`, weekly, on demand and on every `v*` tag, on the three systems |
 | 3. Environment checks | Supported systems with all suggested packages (including `learnr` and `targets`), clean sessions | The two workflows above install every suggested package on each system | Both workflows |
 
 Also run all examples including `\donttest`:

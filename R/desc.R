@@ -356,7 +356,7 @@ wgh_compare_groups <- function(x, var, group, ages = NULL, window = 0.5, by = NU
 #' Fits a GEE with child as the cluster (exchangeable correlation) for a
 #' continuous or binary outcome on calendar year, optionally interacting with
 #' age group, and reports the yearly change (or odds ratio per year) within
-#' each age group. The model behind the GEE trend tables of the malnutrition trends study (Ho et al. 2026, medRxiv 2026.07.26.26358982) and the
+#' each age group. The model behind the GEE trend tables of the malnutrition trends study (Ho et al. 2027, J Prev Med Public Health, in press) and the
 #' secular trends study (Ho et al. 2026, Sci Rep 16:7515).
 #'
 #' @param x Data.

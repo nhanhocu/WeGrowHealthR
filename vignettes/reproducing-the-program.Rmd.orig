@@ -26,7 +26,7 @@ analysis from visits to tables and figures and returns a `wgh_report`.
 Called with your data, a flow runs the same analysis on them. Called without
 data, it simulates a cohort that resembles the published one.
 
-This vignette first explains how flows work, then runs every one of the 14
+This vignette first explains how flows work, then runs every one of the 15
 flows on the same simulated cohort, showing for each the report, one of its
 tables and one of its figures, and what to look at. It ends with chaining,
 pipelines, your own data, corrected methods and citation.
@@ -72,7 +72,8 @@ that children are seen both before puberty and in late adolescence.
 ```{r}
 wgh_config("dev")
 v <- wgh_simulate(8000, seed = 7, years = 2012:2025, missing_years = integer(),
-                  dropout = c(intercept = -4, age = 0), entry_first_prob = 0.9)$visits
+                  dropout = c(intercept = -4, age = 0), entry_first_prob = 0.9,
+                  site_open = c(Site1 = 2012, Site2 = 2012, Site3 = 2012))$visits
 c(children = length(unique(v$pid)), visits = nrow(v))
 ```
 
@@ -371,10 +372,36 @@ plot(expl, "fig_quantile_resolved")
 **What to look at.** Baseline height-for-age dominates every quantile, and
 the rankings are stable (mean Spearman correlation near 1).
 
+## 15. Incidence, persistence and remission of overweight and obesity [15]
+
+`wgh_flow_weight_transitions()` fits sex-specific multistate models of
+three weight states on the age scale, with rates that change between age
+bands, with and without misclassification between adjacent states. It
+reports annual incidence and remission, the state several years ahead,
+years spent in each state, the risk of first obesity, who moves, a check for
+misclassification and a risk chart. Passing the pubertal spurt report as
+`aphv` adds pubertal phase as a time-varying covariate.
+
+```{r}
+wt <- wgh_flow_weight_transitions(v, aphv = spurt)
+wt
+wt$tables$hazard_ratios[wt$tables$hazard_ratios$model == "P0", ]
+```
+
+```{r f15, fig.alt = "Annual probabilities of incident overweight, incident obesity and remission by age band and sex", fig.height = 4.5}
+plot(wt, "fig_annual_rates")
+```
+
+**What to look at.** Whether entry into overweight and obesity is
+concentrated at some ages and remission at others, whether the
+misclassification model lowers both rates, and the hazard ratios for
+pubertal phase within the same age bands (`vignette("weight-transitions")`
+explains each step).
+
 ## Chaining and pipelines
 
-The SITAR models of the pubertal spurt study are reused by flows 5, 7, 8
-and 9, and the phenotypes by flow 13, as above. `wgh_use_pipeline()` writes
+The SITAR models of the pubertal spurt study are reused by flows 5, 7, 8,
+9 and 15, and the phenotypes by flow 13, as above. `wgh_use_pipeline()` writes
 a `targets` pipeline that chains all the flows in this order and caches each
 step:
 

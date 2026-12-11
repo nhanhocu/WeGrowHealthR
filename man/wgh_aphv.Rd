@@ -24,7 +24,7 @@ relationship
 \deqn{APHV_i = x_0 + b_0 + b_i + (APHV - x_0 - b_0) e^{-c_i}, \quad PHV_i = PHV e^{c_i},}
 where \eqn{x_0} is the age offset and \eqn{b_0} the fixed timing effect.
 This replaces both the per-child prediction loop of Book 1 Chapter 9 and
-the approximation \code{APHV + b_i} used in the original code of the SITAR pubertal spurt study (Ho et al. 2026, medRxiv 2026.07.26.26358986), which ignores
+the approximation \code{APHV + b_i} used in the original code of the SITAR pubertal spurt study (Ho et al. 2026, Front Endocrinol 17:1965300), which ignores
 intensity. Nothing is ever substituted when extraction fails: the
 function stops with an error.
 }

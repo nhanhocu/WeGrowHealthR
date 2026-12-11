@@ -2,7 +2,7 @@
 % Please edit documentation in R/flow-distribution.R
 \name{wgh_flow_distributional_height}
 \alias{wgh_flow_distributional_height}
-\title{Flow: BMI and the height-for-age distribution (Ho 2026, medRxiv 2026.09.08.26362487)}
+\title{Flow: BMI and the height-for-age distribution (Ho 2026, Sci Rep, in press)}
 \usage{
 wgh_flow_distributional_height(
   x = NULL,
@@ -18,7 +18,7 @@ simulated \code{wgh_like} cohort is generated.}
 
 \item{mode}{Run mode (see \code{\link[=wgh_config]{wgh_config()}}); \code{NULL} keeps the current mode.}
 
-\item{engine}{\code{"lqmm"} (Ho 2026, medRxiv 2026.09.08.26362487) or \code{"rq"} (faster pooled model).}
+\item{engine}{\code{"lqmm"} (Ho 2026, Sci Rep, in press) or \code{"rq"} (faster pooled model).}
 
 \item{sensitivity}{Run the qgam sensitivity analysis.}
 

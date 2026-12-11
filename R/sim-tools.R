@@ -99,7 +99,7 @@ wgh_simulate_clinical_cases <- function(n = 60, seed = 2024) {
     size <- k$a_size + switch(grp[i], `Short stature referral` = -8, `Preterm follow-up` = -1.5, 0)
     ht <- size + .mean_height(tstar - (ages - age_corr), sx, s)
     baz <- 0.4 + switch(grp[i], `Obesity clinic` = 2.4, 0) + 1.1 * k$u_adip + stats::rnorm(length(ages), 0, 0.25)
-    lms <- wgh_reference("bfa", ages, sx)
+    lms <- .who_lms_smooth("bfa", ages, sx)
     bmi <- .lms_value_who(baz, lms$L, lms$M, lms$S)
     tibble::tibble(pid = sprintf("K%03d", i), sex = factor(sx, levels = .sexes), group = grp[i],
                    gestational_age = ga[i], age = round(ages, 3), age_corrected = round(age_corr, 3),
@@ -170,10 +170,10 @@ wgh_truth_check <- function(estimate, truth, est_col = "estimate", truth_col = "
 #' @format A tibble with columns `target`, `sex`, `published`, `lower`,
 #'   `upper`, `unit`, `source` and `tuned` (whether the target was used when
 #'   setting the preset, or kept out as an independent check).
-#' @source Ho et al. (2026, Sci Rep 16:7515), Ho et al. (2026, medRxiv
-#'   2026.07.26.26358982), Ho et al. (2026, medRxiv 2026.07.26.26358986), Ho
-#'   (2026, medRxiv 2026.09.08.26362487) and Ho (2026, medRxiv
-#'   2026.09.05.26362315). Full citations: [wgh_references()].
+#' @source Ho et al. (2026, Sci Rep 16:7515), Ho et al. (2027, J Prev Med
+#'   Public Health, in press), Ho et al. (2026, Front Endocrinol 17:1965300),
+#'   Ho (2026, Sci Rep, in press) and Ho (2026, medRxiv 2026.09.05.26362315).
+#'   Full citations: [wgh_references()].
 #' @examples
 #' head(wgh_targets)
 #' table(wgh_targets$source)
@@ -372,7 +372,10 @@ wgh_tune_preset <- function(preset = "wgh_like", n_children = 15000, iterations 
 #' gets identical numbers whatever their R version. The file is downloaded
 #' and its checksum verified by default. When offline, or when `url = NULL`,
 #' the function regenerates the same cohort locally (which gives identical
-#' data on the same R version).
+#' measurements on the same R version). Since version 1.1.0, the z-scores of
+#' the few visits within days of the second and fifth birthdays follow the
+#' corrected WHO length and height switch, so they can differ from the
+#' frozen file, made with version 1.0.1, by up to 0.13.
 #'
 #' The download is written to a temporary file first and only moved to
 #' `destfile` after it has been read successfully and, when `md5` is given,

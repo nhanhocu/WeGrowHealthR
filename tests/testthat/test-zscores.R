@@ -85,3 +85,30 @@ test_that("CDC classification uses the percentile rules", {
   expect_equal(as.character(cl$bmi_status),
                c("Underweight", "Healthy weight", "Healthy weight", "Overweight", "Overweight", "Obesity"))
 })
+
+test_that("WHO length and height tables switch sharply at 731 days", {
+  ## no interpolation across the step between the length and height tables
+  d <- c(728, 729, 730, 731, 732, 735)
+  z <- wgh_zscore(87, d / 365.25, "Male", "hfa")
+  expect_lt(max(abs(diff(z[1:3]))), 0.02)
+  expect_gt(z[4] - z[3], 0.15)
+  expect_lt(max(abs(diff(z[4:6]))), 0.04)
+  b <- wgh_zscore(16.2, d / 365.25, "Female", "bfa")
+  expect_gt(b[3] - b[4], 0.15)
+  ## weight-for-age has no step
+  w <- wgh_zscore(12, d / 365.25, "Male", "wfa")
+  expect_lt(max(abs(diff(w))), 0.03)
+})
+
+test_that("z-scores within a week of age 2 match anthro", {
+  skip_if_not_installed("anthro")
+  d <- c(724:738, 760)
+  for (sx in 1:2) {
+    ref <- anthro::anthro_zscores(sex = sx, age = d, is_age_in_month = FALSE, lenhei = 86.5, weight = 12.1,
+                                  measure = ifelse(d < 731, "L", "H"))
+    s <- if (sx == 1) "Male" else "Female"
+    ## anthro rounds to two decimals
+    expect_lt(max(abs(wgh_zscore(86.5, d / 365.25, s, "hfa") - ref$zlen)), 0.006)
+    expect_lt(max(abs(wgh_zscore(12.1 / 0.865^2, d / 365.25, s, "bfa") - ref$zbmi)), 0.006)
+  }
+})

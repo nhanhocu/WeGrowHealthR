@@ -109,3 +109,12 @@ test_that("monotone and raw measurement modes keep the error structure and deriv
   }
   expect_lt(abs(moves(mono) - moves(raw)), 0.02)
 })
+
+test_that("years before the sites open need site_open, and a message says so", {
+  expect_message(s1 <- wgh_simulate(400, seed = 2, years = 2012:2025, missing_years = integer()), "site_open")
+  expect_gte(min(s1$visits$yearvisit), 2018)
+  expect_no_message(s2 <- wgh_simulate(400, seed = 2, years = 2012:2025, missing_years = integer(),
+                                       site_open = c(Site1 = 2012, Site2 = 2012, Site3 = 2012)))
+  expect_lt(min(s2$visits$yearvisit), 2018)
+  expect_gt(max(tapply(s2$visits$age, s2$visits$pid, function(a) diff(range(a)))), 9)
+})

@@ -1,4 +1,4 @@
-## Flows for the descriptive papers: Sci Rep 2026, the malnutrition trends study (Ho et al. 2026, medRxiv 2026.07.26.26358982), the prepubertal BMI and height trajectory study (Ho et al. 2026, medRxiv 2026.07.26.26358003) --------
+## Flows for the descriptive papers: Sci Rep 2026, the malnutrition trends study (Ho et al. 2027, J Prev Med Public Health, in press), the prepubertal BMI and height trajectory study (Ho et al. 2026, medRxiv 2026.07.26.26358003) --------
 
 .sim_note <- "Simulated data (wgh_like preset). Tables and figures resemble the published ones but are not findings."
 
@@ -94,7 +94,7 @@ wgh_flow_secular_trends <- function(x = NULL, mode = NULL, fit_lms = TRUE) {
             note = if (fd$simulated) .sim_note else NULL)
 }
 
-#' Flow: stunting, thinness, obesity and double burden (Ho et al. 2026, medRxiv 2026.07.26.26358982)
+#' Flow: stunting, thinness, obesity and double burden (Ho et al. 2027, J Prev Med Public Health, in press)
 #'
 #' Prevalence of each indicator by sex and year, Cochran-Armitage trend
 #' tests, GEE logistic models of calendar trends within age groups,
@@ -144,7 +144,7 @@ wgh_flow_malnutrition_trends <- function(x = NULL, mode = NULL) {
     figs$fig_or_forest <- wgh_plot_forest(g, "row", "or_per_year", "or_lower", "or_upper", colour = "sex", ref = 1, log = TRUE) +
       ggplot2::labs(x = "Odds ratio per calendar year")
   }
-  wgh_report("Stunting, thinness, obesity and double burden (Ho et al. 2026, medRxiv 2026.07.26.26358982)", tabs, figs,
+  wgh_report("Stunting, thinness, obesity and double burden (Ho et al. 2027, J Prev Med Public Health, in press)", tabs, figs,
             settings = list(mode = wgh_mode(), n_children = length(unique(d$id))), note = if (fd$simulated) .sim_note else NULL)
 }
 

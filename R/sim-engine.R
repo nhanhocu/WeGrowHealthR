@@ -21,8 +21,8 @@
 .early_spline <- function(sex, s) {
   p <- s$mean_curve[[sex]]
   wa <- c(0.75, 1, 1.5, 2.25, 3, 3.5, 4, 4.5)
-  wm <- wgh_reference("hfa", wa, sex)$M - 0.7 * (wa < 2)
-  off <- .pb1(5, p) - wgh_reference("hfa", 4.99, sex)$M
+  wm <- .who_lms_smooth("hfa", wa, sex)$M - 0.7 * (wa < 2)
+  off <- .pb1(5, p) - .who_lms_smooth("hfa", 4.99, sex)$M
   pa <- c(5, 5.25, 5.5, 5.75, 6, 6.5, 7)
   stats::splinefun(c(wa, pa), c(wm + off * wa / 5, .pb1(pa, p)), method = "monoH.FC")
 }
@@ -127,6 +127,14 @@ wgh_preset_peaks <- function(preset = "wgh_like") {
 #' @param ... Settings that override single elements of the preset, for
 #'   example `beta_tempo_adiposity = c(Male = 0, Female = 0)` for a world
 #'   where adiposity does not affect timing.
+#' @section Long follow-up:
+#' The sites of both presets open in 2018 (`site_open`), so setting
+#' `years = 2012:2025` alone adds no visits before 2018. For a cohort
+#' followed for 14 school years, which prediction and pubertal spurt
+#' analyses need, set `site_open` too:
+#' `wgh_simulate(..., years = 2012:2025, site_open = c(Site1 = 2012, Site2 = 2012, Site3 = 2012))`.
+#' A message says so when `years` starts before a site opens and
+#' `site_open` is not given.
 #' @return An object of class `wgh_sim`: a list with `visits`, `roster`,
 #'   `truth_child`, `truth_visit`, `pop_peaks`, `settings` and `call`.
 #' @seealso [wgh_preset()], [wgh_add_messiness()], [wgh_truth_check()],
@@ -135,6 +143,11 @@ wgh_preset_peaks <- function(preset = "wgh_like") {
 #' sim <- wgh_simulate(2000, seed = 1)
 #' sim
 #' head(sim$visits)
+#'
+#' # 14 school years of follow-up: open the sites in 2012 as well
+#' long <- wgh_simulate(2000, seed = 1, years = 2012:2025, missing_years = integer(),
+#'                      site_open = c(Site1 = 2012, Site2 = 2012, Site3 = 2012))
+#' range(long$visits$yearvisit)
 #' @export
 wgh_simulate <- function(n_children = 30000, preset = "wgh_like", seed = 2026,
                         informative_visits = TRUE, style = c("book1", "book2"), monotone = TRUE, ...) {
@@ -142,6 +155,11 @@ wgh_simulate <- function(n_children = 30000, preset = "wgh_like", seed = 2026,
   s <- if (is.list(preset)) preset else wgh_preset(preset)
   ov <- list(...)
   for (nm in names(ov)) s[[nm]] <- ov[[nm]]
+  if ("years" %in% names(ov) && !"site_open" %in% names(ov) && any(s$site_open > min(s$years))) {
+    late <- s$site_open[s$site_open > min(s$years)]
+    .inform(c("Sites {.val {names(late)}} open in {.val {unique(late)}}, so years before that have no visits there.",
+              i = "For follow-up from {min(s$years)}, also set {.code site_open = c({paste0(names(s$site_open), ' = ', min(s$years), collapse = ', ')})}."))
+  }
   .local_seed(seed)
   n <- as.integer(n_children)
   peaks <- wgh_preset_peaks(s)
@@ -261,7 +279,7 @@ wgh_simulate <- function(n_children = 30000, preset = "wgh_like", seed = 2026,
     s$adiposity_period_trend * (r$yearvisit - 2021.5) +
     unname(s$baz_sd[sx]) * (kids$u_adip[ki] + kids$d_adip[ki] * (r$age - 10) / 5) +
     stats::rnorm(nrow(r), 0, s$baz_noise_sd)
-  lms <- wgh_reference("bfa", r$age, sx)
+  lms <- .who_lms_smooth("bfa", r$age, sx)
   r$bmi_true <- .lms_value_who(r$baz_true, lms$L, lms$M, lms$S)
   r$weight <- round(r$bmi_true * (r$height_true / 100)^2 +
                       stats::rnorm(nrow(r), 0, s$measurement_sd_weight), 1)

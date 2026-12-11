@@ -16,7 +16,7 @@ options(width = 100, tibble.width = 100, tibble.print_max = 12)
 > **About this vignette.** All data are simulated with `wgh_simulate()`. The
 > results show how the methods work and resemble the published patterns,
 > but they are not the published findings and are not research results.
-> The functions run in development mode: SITAR models use at most 1,000 children, the benchmark uses 5-fold cross-validation and the prediction cohort has a few hundred children, so model rankings are illustrative.
+> The functions run in development mode: SITAR models use at most 1,000 children, the benchmark uses 5-fold cross-validation and the prediction cohort has about 1,400 children, so model rankings are illustrative.
 
 Parents and clinicians often ask how tall a child will be. A prediction is
 useful only if it is accurate for new children, if it comes with an honest
@@ -43,7 +43,8 @@ settings).
 library(WeGrowHealthR)
 wgh_config("dev")
 v <- wgh_simulate(8000, seed = 7, years = 2012:2025, missing_years = integer(),
-                  dropout = c(intercept = -4, age = 0), entry_first_prob = 0.9)$visits
+                  dropout = c(intercept = -4, age = 0), entry_first_prob = 0.9,
+                  site_open = c(Site1 = 2012, Site2 = 2012, Site3 = 2012))$visits
 ```
 
 ## 1. What is predicted from what
@@ -116,9 +117,12 @@ saw that child.
 plot(bm)
 ```
 
-Baseline height alone (M0) already explains much of the variation, because
-height tracks through childhood. Adding velocity, BMI and their changes (M2
-and M5) reduces the error further. Gradient boosting and random forests do
+Baseline height alone (M0) explains almost nothing here, because the
+baseline is the earliest prepubertal visit, which ranges from early
+childhood to the cutoff, and height without age says little about later
+height. Once age and growth are taken into account through z-scores,
+velocity, BMI and their changes (M1, M2 and M5), the error falls to a
+fraction of that of M0, because height tracks through childhood. Gradient boosting and random forests do
 not clearly beat the linear models, a common finding when the relationships
 are close to linear, so the simpler, interpretable model is preferred.
 Prediction is harder in girls, whose baseline is earlier (up to 9 years) and
@@ -227,8 +231,8 @@ wgh_shap_summary(sh, B = 100)
 ```
 
 `mean_abs_shap` is the average size of each feature's contribution, with a
-bootstrap interval. Baseline HAZ dominates, followed by baseline BAZ, age
-and height.
+bootstrap interval. Baseline HAZ dominates, followed by the yearly HAZ
+slope, baseline BAZ, age and height.
 
 ```{r shap-importance, fig.alt = "Mean absolute SHAP value of each feature", fig.height = 3.6}
 plot(sh, max_features = 10)

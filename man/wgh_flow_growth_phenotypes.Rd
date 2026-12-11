@@ -51,6 +51,7 @@ target age before using phenotypes as predictors (see
 # (such as growdat2_mini) the girls' model is barely identifiable and slow.
 long <- wgh_simulate(2500, seed = 1, years = 2012:2025, missing_years = integer(),
                      dropout = c(intercept = -4, age = 0), entry_first_prob = 0.9,
+                     site_open = c(Site1 = 2012, Site2 = 2012, Site3 = 2012),
                      style = "book2")$visits
 spurt <- wgh_flow_pubertal_spurt(long, mode = "dev")
 rep <- wgh_flow_growth_phenotypes(long, mode = "dev", spurt = spurt, G = 2:4)

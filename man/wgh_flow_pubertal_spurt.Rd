@@ -2,7 +2,7 @@
 % Please edit documentation in R/flow-puberty.R
 \name{wgh_flow_pubertal_spurt}
 \alias{wgh_flow_pubertal_spurt}
-\title{Flow: the pubertal growth spurt by SITAR (Ho et al. 2026, medRxiv 2026.07.26.26358986)}
+\title{Flow: the pubertal growth spurt by SITAR (Ho et al. 2026, Front Endocrinol 17:1965300)}
 \usage{
 wgh_flow_pubertal_spurt(
   x = NULL,
@@ -46,6 +46,7 @@ and growth phenotype flows, so the SITAR models are fitted only once.
 # (such as growdat2_mini) the girls' model is barely identifiable and slow.
 long <- wgh_simulate(2500, seed = 1, years = 2012:2025, missing_years = integer(),
                      dropout = c(intercept = -4, age = 0), entry_first_prob = 0.9,
+                     site_open = c(Site1 = 2012, Site2 = 2012, Site3 = 2012),
                      style = "book2")$visits
 rep <- wgh_flow_pubertal_spurt(long, mode = "dev")
 rep

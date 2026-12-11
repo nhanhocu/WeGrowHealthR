@@ -18,8 +18,12 @@ reference:
   contents: [wgh_fit_sitar, wgh_aphv, wgh_sitar_effects, wgh_age_density, wgh_check_identifiable, wgh_sitar_diagnostics, wgh_sitar_select, wgh_sitar_ci, wgh_velocity_panel, wgh_curve_features, wgh_fpca_curves]
 - title: Distributional models and conditional references
   contents: [wgh_rq, wgh_slopes, wgh_test_heterogeneity, wgh_crossing, wgh_qgam_check, wgh_lqmm, wgh_dispersion, wgh_support, wgh_scalar_quantiles, wgh_gamlss_scale, wgh_conditional_panel, wgh_condref, predict.wgh_condref, wgh_condref_cv, wgh_condref_centile, wgh_condref_compare, wgh_quantile_forest]
+- title: Monitoring individual growth
+  contents: [wgh_cohort_z_model, wgh_age_correlation, wgh_conditional_gain, wgh_monitor, wgh_thrive_lines, wgh_adaptive_chart, wgh_curve_match, wgh_flag_rates]
 - title: Phenotypes, states and transitions
   contents: [wgh_fpca, wgh_cluster, wgh_name_phenotypes, wgh_cluster_neighbours, wgh_validate_phenotypes, wgh_link_outcome, wgh_states, wgh_transitions, wgh_transition_matrix, wgh_rtm, wgh_transition_glmm, wgh_msm_data, wgh_msm, wgh_msm_check, wgh_hmm, wgh_false_moves]
+- title: Weight-status transitions
+  contents: [wgh_weight_states, wgh_confirm_states, wgh_msm_age_bands, wgh_msm_age, wgh_msm_probs, wgh_msm_gap_check, wgh_landmark_risk]
 - title: Prediction, evaluation and explanation
   contents: [wgh_prediction_cohort, wgh_features, wgh_benchmark, wgh_prediction_interval, wgh_compare_models, wgh_predict_child, wgh_benchmark_intervals, wgh_benchmark_shap, wgh_split, wgh_leakage_check, wgh_score, wgh_score_rows, wgh_paired_scores, wgh_calibration, wgh_conformal, wgh_shap, wgh_shap_summary, wgh_permutation_importance, wgh_rank_stability, wgh_shap_interaction]
 - title: Causal helpers

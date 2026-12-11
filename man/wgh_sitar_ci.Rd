@@ -29,7 +29,7 @@ replicates.
 }
 \description{
 Resamples children (all their visits together), refits the SITAR model
-and recomputes APHV and PHV. This is a real cluster bootstrap. The SITAR pubertal spurt study (Ho et al. 2026, medRxiv 2026.07.26.26358986)
+and recomputes APHV and PHV. This is a real cluster bootstrap. The SITAR pubertal spurt study (Ho et al. 2026, Front Endocrinol 17:1965300)
 script labelled as a bootstrap CI an interval computed as the population
 estimate plus or minus 1.96 times SD(individual APHV) divided by the square
 root of n, which treats the spread of individual timing as sampling error;

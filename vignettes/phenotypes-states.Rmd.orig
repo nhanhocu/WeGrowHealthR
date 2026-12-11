@@ -39,7 +39,8 @@ simulated cohort followed for 14 school years with little dropout (see
 library(WeGrowHealthR)
 wgh_config("dev")
 long <- wgh_simulate(8000, seed = 7, years = 2012:2025, missing_years = integer(),
-                     dropout = c(intercept = -4, age = 0), entry_first_prob = 0.9)$visits
+                     dropout = c(intercept = -4, age = 0), entry_first_prob = 0.9,
+                     site_open = c(Site1 = 2012, Site2 = 2012, Site3 = 2012))$visits
 length(unique(long$pid))
 ```
 
@@ -95,9 +96,9 @@ cl
 cl$centroids
 ```
 
-The centroids are in standard deviation units. A phenotype named "Tall,
-early, fast" has a high `fpc1`, a negative timing `b` and a positive
-intensity `c`. Clusters close to the mean on every feature are called
+The centroids are in standard deviation units. A phenotype named "Early,
+fast" has a negative timing `b` and a positive intensity `c`, and its name
+would start with "Tall" if its `fpc1` were also high. Clusters close to the mean on every feature are called
 "Average" and numbered.
 
 ```{r phenotype-curves, fig.alt = "Mean HAZ trajectory of each growth phenotype", fig.height = 4}
@@ -323,7 +324,7 @@ plot(canal, "fig_transition_heatmap")
 plot(pheno, "fig_phenotypes_female")
 ```
 
-In the simulated girls, the tall, early and fast phenotype has higher odds
+In the simulated girls, the early, fast phenotype has higher odds
 of overweight or obesity in late adolescence than the reference phenotype,
 the kind of link examined on the growth side of [2]. With your own data, pass
 the outcome table as `outcome_data` (one row per child with `id` and the

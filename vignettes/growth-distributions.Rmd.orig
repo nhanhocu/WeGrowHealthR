@@ -164,12 +164,15 @@ conditional reference detects.
 Conditional references need children measured both in a conditioning
 window and years later. The simulation settings below give a cohort followed
 for 14 school years with little dropout: `years` sets the calendar years,
-`dropout` the yearly probability of leaving, and `entry_first_prob` the
-share of children enrolled from their first eligible year.
+`site_open` the year each site starts examining children (2018 by default,
+so it must move back with `years`), `dropout` the yearly probability of
+leaving, and `entry_first_prob` the share of children enrolled from their
+first eligible year.
 
 ```{r}
 long <- wgh_simulate(12000, preset = "reference", seed = 11, years = 2012:2025,
-                     dropout = c(intercept = -4, age = 0), entry_first_prob = 0.9)$visits
+                     dropout = c(intercept = -4, age = 0), entry_first_prob = 0.9,
+                     site_open = c(Site1 = 2012, Site2 = 2012, Site3 = 2012))$visits
 ```
 
 ### Building the panel

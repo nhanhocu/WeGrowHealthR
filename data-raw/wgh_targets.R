@@ -4,9 +4,9 @@
 library(tibble)
 ## Full citations: wgh_references()
 sr <- "Ho et al. 2026, Sci Rep 16:7515"
-p2 <- "Ho et al. 2026, medRxiv 2026.07.26.26358982"
-p4a <- "Ho et al. 2026, medRxiv 2026.07.26.26358986"
-p6 <- "Ho 2026, medRxiv 2026.09.08.26362487"
+p2 <- "Ho et al. 2027, J Prev Med Public Health, in press"
+p4a <- "Ho et al. 2026, Front Endocrinol 17:1965300"
+p6 <- "Ho 2026, Sci Rep, in press"
 p9 <- "Ho 2026, medRxiv 2026.09.05.26362315"
 wgh_targets <- tribble(
   ~target, ~sex, ~published, ~lower, ~upper, ~unit, ~source, ~tuned,

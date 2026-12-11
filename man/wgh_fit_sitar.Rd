@@ -61,7 +61,7 @@ Fits a SuperImposition by Translation And Rotation model with
 \code{sitar::sitar()}, keeping every warning and returning \code{NULL} with the
 error message rather than stopping, so competing specifications can be
 compared (as \code{fit_sitar_safe()} did in the analysis code of Ho et al.
-2026, medRxiv 2026.07.26.26358986). Diagnostics are attached.
+2026, Front Endocrinol 17:1965300). Diagnostics are attached.
 }
 \examples{
 \dontshow{if (rlang::is_installed("sitar")) withAutoprint(\{ # examplesIf}

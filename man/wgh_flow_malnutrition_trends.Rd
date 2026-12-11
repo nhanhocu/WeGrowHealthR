@@ -2,7 +2,7 @@
 % Please edit documentation in R/flow-descriptive.R
 \name{wgh_flow_malnutrition_trends}
 \alias{wgh_flow_malnutrition_trends}
-\title{Flow: stunting, thinness, obesity and double burden (Ho et al. 2026, medRxiv 2026.07.26.26358982)}
+\title{Flow: stunting, thinness, obesity and double burden (Ho et al. 2027, J Prev Med Public Health, in press)}
 \usage{
 wgh_flow_malnutrition_trends(x = NULL, mode = NULL)
 }

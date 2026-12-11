@@ -12,7 +12,7 @@
                  "At least 3 visits" = wgh_min_visits(min_visits))
 }
 
-#' Flow: BMI and the height-for-age distribution (Ho 2026, medRxiv 2026.09.08.26362487)
+#' Flow: BMI and the height-for-age distribution (Ho 2026, Sci Rep, in press)
 #'
 #' Sex-stratified linear quantile mixed models of HAZ on BAZ with a natural
 #' spline of age and site, BAZ slopes at stated ages by contrast with a
@@ -21,7 +21,7 @@
 #' regression and (optionally) qgam as sensitivity analyses, and crossing
 #' checks.
 #' @inheritParams wgh_flow_secular_trends
-#' @param engine `"lqmm"` (Ho 2026, medRxiv 2026.09.08.26362487) or `"rq"` (faster pooled model).
+#' @param engine `"lqmm"` (Ho 2026, Sci Rep, in press) or `"rq"` (faster pooled model).
 #' @param sensitivity Run the qgam sensitivity analysis.
 #' @param seed Random seed for the subsample of children drawn when the run
 #'   mode limits the sample size. The caller's random stream is restored.
@@ -97,7 +97,7 @@ wgh_flow_distributional_height <- function(x = NULL, mode = NULL, engine = c("lq
   figs$fig_spread_by_bmi <- ggplot2::ggplot(sp, ggplot2::aes(.data$age_year, .data$haz, colour = .data$bmi_status)) +
     ggplot2::geom_line() + ggplot2::facet_wrap(~sex) + scale_colour_wgh_bmi() + theme_wgh() +
     ggplot2::labs(x = "Age (years)", y = "HAZ P95 minus P5", colour = NULL)
-  wgh_report("BMI and the height-for-age distribution (Ho 2026, medRxiv 2026.09.08.26362487)", tabs, figs, mods, sample_flow = fl,
+  wgh_report("BMI and the height-for-age distribution (Ho 2026, Sci Rep, in press)", tabs, figs, mods, sample_flow = fl,
             settings = list(mode = wgh_mode(), engine = engine), note = if (fd$simulated) .sim_note else NULL)
 }
 
@@ -299,6 +299,7 @@ wgh_flow_canalization <- function(x = NULL, mode = NULL) {
 #' # (such as growdat2_mini) the girls' model is barely identifiable and slow.
 #' long <- wgh_simulate(2500, seed = 1, years = 2012:2025, missing_years = integer(),
 #'                      dropout = c(intercept = -4, age = 0), entry_first_prob = 0.9,
+#'                      site_open = c(Site1 = 2012, Site2 = 2012, Site3 = 2012),
 #'                      style = "book2")$visits
 #' spurt <- wgh_flow_pubertal_spurt(long, mode = "dev")
 #' ph <- wgh_flow_growth_phenotypes(long, mode = "dev", spurt = spurt, G = 2:4)

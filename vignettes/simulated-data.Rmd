@@ -43,7 +43,11 @@ The main arguments are:
 * `style`, the column names: `"book1"` (`pid`, `yearvisit`, `baz`) or
   `"book2"` (`pid`, `schoolyear`, `bmiz`),
 * `...`, single settings that override the preset, for example
-  `years = 2012:2025`.
+  `years = 2012:2025`. The sites of both presets open in 2018, so a cohort
+  followed from 2012 also needs
+  `site_open = c(Site1 = 2012, Site2 = 2012, Site3 = 2012)`. Without it,
+  `years = 2012:2025` adds no visits before 2018, and `wgh_simulate()` says
+  so in a message.
 
 The result is a list:
 

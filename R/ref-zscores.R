@@ -68,6 +68,48 @@
   tab
 }
 
+## WHO LMS values with the interpolation of version 1.0.1, used only by the
+## simulation engine to build true growth. True growth is smooth across the
+## second birthday (the step in the WHO tables reflects lying versus standing
+## measurement), and keeping this lookup means that a seed gives the same
+## measurements as in version 1.0.1. Observed z-scores always use
+## wgh_reference().
+.who_lms_smooth <- function(indicator, age, sex) {
+  sex <- .norm_sex(sex)
+  n <- max(length(age), length(sex))
+  age <- rep_len(age, n); sex <- rep_len(sex, n)
+  am <- age * 12
+  out <- matrix(NA_real_, n, 3, dimnames = list(NULL, c("L", "M", "S")))
+  for (s in .sexes) {
+    idx <- which(sex == s & !is.na(am) & am >= 0)
+    if (!length(idx)) next
+    tab <- .lms_table(indicator, s, "who")
+    for (src in c("WHO2006", "WHO2007")) {
+      tt <- tab[tab$source == src, ]
+      sel <- if (src == "WHO2006") idx[am[idx] < 60] else idx[am[idx] >= 60]
+      if (!length(sel)) next
+      for (p in c("L", "M", "S"))
+        out[sel, p] <- stats::approx(tt$age_mo, tt[[p]], xout = am[sel], rule = if (src == "WHO2006") 2 else 1)$y
+    }
+  }
+  as.data.frame(out)
+}
+
+## 731 days in months: the WHO 2006 length table ends and the height table starts
+.who_switch_mo <- 731 / 30.4375
+
+## Linear interpolation that extends the end segments linearly, so ages in the
+## few days between the last row of the length table and day 731 (and between
+## day 731 and the first row of the height table) follow the local slope
+.interp_lin <- function(x, y, xout) {
+  n <- length(x)
+  out <- stats::approx(x, y, xout = xout, rule = 2)$y
+  lo <- xout < x[1]; hi <- xout > x[n]
+  if (any(lo)) out[lo] <- y[1] + (xout[lo] - x[1]) * (y[2] - y[1]) / (x[2] - x[1])
+  if (any(hi)) out[hi] <- y[n] + (xout[hi] - x[n]) * (y[n] - y[n - 1]) / (x[n] - x[n - 1])
+  out
+}
+
 #' Look up LMS parameters of a growth reference
 #'
 #' Linear interpolation of LMS tables at exact ages.
@@ -127,6 +169,18 @@ wgh_reference <- function(indicator = c("hfa", "wfa", "bfa"), age, sex, referenc
       tt <- tab[tab$source == src, ]
       sel <- if (src == "WHO2006") idx[am[idx] < 60] else idx[am[idx] >= 60]
       if (!length(sel)) next
+      if (src == "WHO2006" && indicator %in% c("hfa", "bfa")) {
+        ## The WHO 2006 standard switches from recumbent length to standing
+        ## height at 731 days, with a step in the median. Interpolate within
+        ## each table and never across the step.
+        for (seg in 1:2) {
+          rows <- if (seg == 1) tt$age_mo < .who_switch_mo else tt$age_mo >= .who_switch_mo
+          ss <- if (seg == 1) sel[am[sel] < .who_switch_mo] else sel[am[sel] >= .who_switch_mo]
+          if (!length(ss)) next
+          for (p in c("L", "M", "S")) out[ss, p] <- .interp_lin(tt$age_mo[rows], tt[[p]][rows], am[ss])
+        }
+        next
+      }
       for (p in c("L", "M", "S"))
         out[sel, p] <- stats::approx(tt$age_mo, tt[[p]], xout = am[sel], rule = if (src == "WHO2006") 2 else 1)$y
     }

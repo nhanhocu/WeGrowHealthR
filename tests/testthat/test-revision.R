@@ -195,9 +195,9 @@ test_that("reports record the status of their models", {
 
 test_that("references are listed without study numbers", {
   r <- wgh_references()
-  expect_equal(nrow(r), 14)
+  expect_equal(nrow(r), 15)
   expect_false(any(grepl("Paper [0-9]", r$short)))
-  expect_length(wgh_references(format = "text"), 14)
+  expect_length(wgh_references(format = "text"), 15)
 })
 
 test_that("parallel set-up restores the globals size option", {

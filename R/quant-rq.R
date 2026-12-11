@@ -281,7 +281,7 @@ wgh_rearrange <- function(P) {
 #' age, `y ~ s(age) + s(age, by = exposure) + extra`, and reads exposure
 #' slopes by contrast. The by-smooth contains the linear exposure term, so
 #' a separate parametric exposure term is not added (it would not be
-#' identified, a problem met in the BMI and height-for-age distribution study (Ho 2026, medRxiv 2026.09.08.26362487)).
+#' identified, a problem met in the BMI and height-for-age distribution study (Ho 2026, Sci Rep, in press)).
 #' @param x Data.
 #' @param outcome,exposure Variable names.
 #' @param taus Quantiles.

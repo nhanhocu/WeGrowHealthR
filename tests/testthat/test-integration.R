@@ -42,7 +42,8 @@ test_that("SITAR recovers known timing and the selection rule behaves as stated"
   skip_integration()
   skip_if_not_installed("sitar")
   sim <- wgh_simulate(6000, preset = "reference", seed = 21, years = 2012:2025, missing_years = integer(),
-                      dropout = c(intercept = -4, age = 0), entry_first_prob = 0.9)
+                      dropout = c(intercept = -4, age = 0), entry_first_prob = 0.9,
+                      site_open = c(Site1 = 2012, Site2 = 2012, Site3 = 2012))
   boys <- sim$visits[sim$visits$sex == "Male", ]
   fit <- suppressMessages(wgh_fit_sitar(boys, df = 5, age_range = c(6, 18), max_children = 800))
   pk <- sim$pop_peaks[sim$pop_peaks$sex == "Male", ]
@@ -69,7 +70,8 @@ test_that("SITAR recovers known timing and the selection rule behaves as stated"
 test_that("all flows run on simulated data and record their model status", {
   skip_integration()
   v <- wgh_simulate(8000, seed = 7, years = 2012:2025, missing_years = integer(),
-                    dropout = c(intercept = -4, age = 0), entry_first_prob = 0.9)$visits
+                    dropout = c(intercept = -4, age = 0), entry_first_prob = 0.9,
+                    site_open = c(Site1 = 2012, Site2 = 2012, Site3 = 2012))$visits
   old <- wgh_config("dev"); on.exit(wgh_config(old))
   reps <- list(
     wgh_flow_secular_trends(v, fit_lms = FALSE), wgh_flow_malnutrition_trends(v), wgh_flow_index_trajectory(v),
@@ -79,8 +81,9 @@ test_that("all flows run on simulated data and record their model status", {
   spurt <- wgh_flow_pubertal_spurt(v)
   pheno <- wgh_flow_growth_phenotypes(v, spurt = spurt)
   reps <- c(reps, list(spurt, wgh_flow_height_prediction(v, spurt = spurt), wgh_flow_velocity_distribution(v, spurt = spurt),
-                       wgh_flow_spurt_duration(v, spurt = spurt), pheno, wgh_flow_phenotype_outcomes(v, phenotypes = pheno)))
-  expect_length(reps, 14)
+                       wgh_flow_spurt_duration(v, spurt = spurt), pheno, wgh_flow_phenotype_outcomes(v, phenotypes = pheno),
+                       wgh_flow_weight_transitions(v, aphv = spurt)))
+  expect_length(reps, 15)
   for (r in reps) {
     expect_s3_class(r, "wgh_report")
     expect_true(length(r$tables) > 0 && length(r$figures) > 0)
