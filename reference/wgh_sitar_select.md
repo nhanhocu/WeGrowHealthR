@@ -1,7 +1,7 @@
 # Choose between competing SITAR specifications with a written rule
 
 Fits the candidate specifications and applies the selection rule of Ho
-et al. (2026, medRxiv 2026.07.26.26358986): a model is acceptable only
+et al. (2026, Front Endocrinol 17:1965300): a model is acceptable only
 if it converged, its mean velocity stays above `velocity_tol` in the
 late-adolescent tail, its random effects are identifiable and its
 residual error is no more than twice that of the best candidate. The

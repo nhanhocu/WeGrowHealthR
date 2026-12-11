@@ -264,7 +264,7 @@ checks that the result does not depend on children seen only twice.
 
 ## References
 
-1.  Ho NT, Hermiston M, Nguyen QT, Nguyen MA, Nguyen QV, Dao AQ, Tran
+1.  Ho NT, Hermiston ML, Nguyen QT, Nguyen MA, Nguyen QV, Dao AQ, Tran
     CTL, Nguyen QN, Phung LN, Do CT, Pham AN. Effect of pre-pubertal
     body mass index status on longitudinal height trajectory in
     Vietnamese children: 2018-2025 school health analysis.

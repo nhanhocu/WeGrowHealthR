@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">WeGrowHealthR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -21,6 +21,7 @@
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/getting-started.html">Getting started with WeGrowHealthR</a></li>
     <li><a class="dropdown-item" href="../articles/growth-curves.html">SITAR growth curves and the pubertal growth spurt</a></li>
     <li><a class="dropdown-item" href="../articles/growth-distributions.html">Growth distributions: quantile models, growth inequality and conditional references</a></li>
+    <li><a class="dropdown-item" href="../articles/monitoring.html">Monitoring individual growth: conditional gain, thrive lines and adaptive charts</a></li>
     <li><a class="dropdown-item" href="../articles/parallel-computing.html">Parallel computing</a></li>
     <li><a class="dropdown-item" href="../articles/phenotypes-states.html">Growth phenotypes, canalization and multistate models</a></li>
     <li><a class="dropdown-item" href="../articles/prediction.html">Predicting late-adolescent height and explaining predictions</a></li>
@@ -28,6 +29,7 @@
     <li><a class="dropdown-item" href="../articles/simulated-data.html">The simulated teaching cohorts</a></li>
     <li><a class="dropdown-item" href="../articles/trajectories.html">Prepubertal BMI and the height trajectory</a></li>
     <li><a class="dropdown-item" href="../articles/trends-malnutrition.html">Secular trends, prevalence and the double burden of malnutrition</a></li>
+    <li><a class="dropdown-item" href="../articles/weight-transitions.html">Weight-status transitions: incidence, persistence and remission</a></li>
   </ul></li>
 <li class="active nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
@@ -46,7 +48,60 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="1.0.1" id="wegrowhealthr-101">WeGrowHealthR 1.0.1<a class="anchor" aria-label="anchor" href="#wegrowhealthr-101"></a></h2>
+<h2 class="pkg-version" data-toc-text="1.1.0" id="wegrowhealthr-110">WeGrowHealthR 1.1.0<a class="anchor" aria-label="anchor" href="#wegrowhealthr-110"></a></h2>
+<p>This release adds the methods of the revised books (individual growth monitoring, from Chapter 6 of the first book and Chapters 7, 15 and 16 of the advanced companion) and a fifteenth study flow, on weight-status transitions.</p>
+<div class="section level3">
+<h3 id="monitoring-individual-growth-new-1-1-0">Monitoring individual growth (new)<a class="anchor" aria-label="anchor" href="#monitoring-individual-growth-new-1-1-0"></a></h3>
+<ul><li>
+<code><a href="../reference/wgh_cohort_z_model.html">wgh_cohort_z_model()</a></code> and <code><a href="../reference/wgh_cohort_z_model.html">wgh_cohort_z()</a></code> standardise a reference z-score against the cohort itself (smoothed mean and SD by age within sex), so that monitoring formulas apply to a population that differs from the WHO reference. The result converts back to centimetres.</li>
+<li>
+<code><a href="../reference/wgh_age_correlation.html">wgh_age_correlation()</a></code> estimates the correlation between z-scores at two ages from all pairs of visits, smoothed on the Fisher scale by interval and mean age, and <code><a href="../reference/wgh_age_correlation.html">wgh_r_between()</a></code> returns it for any pair of ages.</li>
+<li>
+<code><a href="../reference/wgh_conditional_gain.html">wgh_conditional_gain()</a></code> computes the conditional SDS gain, and <code><a href="../reference/wgh_monitor.html">wgh_monitor()</a></code> applies it to consecutive visit pairs with a calibration summary and flags from the conditional rule and a centile-crossing rule.</li>
+<li>
+<code><a href="../reference/wgh_thrive_lines.html">wgh_thrive_lines()</a></code> draws thrive lines on the measurement scale.</li>
+<li>
+<code><a href="../reference/wgh_adaptive_chart.html">wgh_adaptive_chart()</a></code> gives a child’s personal reference band from all earlier visits (the adaptive growth chart). With one earlier visit it reduces to the conditional SDS gain.</li>
+<li>
+<code><a href="../reference/wgh_curve_match.html">wgh_curve_match()</a></code> predicts quantiles from the most similar children (curve matching), in the format of <code><a href="../reference/wgh_score.html">wgh_score()</a></code>.</li>
+<li>
+<code><a href="../reference/wgh_flag_rates.html">wgh_flag_rates()</a></code> simulates the false alarms of the conditional and crossing rules in healthy children, optionally with measurement error.</li>
+<li>New vignette <code><a href="../articles/monitoring.html">vignette("monitoring")</a></code>.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="weight-status-transitions-new-1-1-0">Weight-status transitions (new)<a class="anchor" aria-label="anchor" href="#weight-status-transitions-new-1-1-0"></a></h3>
+<ul><li>
+<code><a href="../reference/wgh_weight_states.html">wgh_weight_states()</a></code> classifies visits into WHO 2007 BMI-for-age states (not overweight, overweight, obesity, optionally severe obesity).</li>
+<li>
+<code><a href="../reference/wgh_confirm_states.html">wgh_confirm_states()</a></code> resets one-visit changes and drops unconfirmed final changes.</li>
+<li>
+<code><a href="../reference/wgh_msm_age_bands.html">wgh_msm_age_bands()</a></code> applies a pre-specified rule that merges sparse age bands until each has enough moves of every type, and logs every merge.</li>
+<li>
+<code><a href="../reference/wgh_msm_age.html">wgh_msm_age()</a></code> fits multistate models on the age scale with rates that change between age bands, as observed states, as a hidden Markov model with misclassification between adjacent states, or with an absorbing state. Covariate effects can be shared within the upward and the downward direction. Convergence, the Hessian and the largest rate are recorded.</li>
+<li>
+<code><a href="../reference/wgh_msm_probs.html">wgh_msm_probs()</a></code>, <code><a href="../reference/wgh_msm_probs.html">wgh_weight_rates()</a></code> and <code><a href="../reference/wgh_msm_probs.html">wgh_msm_years_in_state()</a></code> give transition probabilities, annual incidence and remission by age band, and expected years in each state, with intervals from draws of the parameter estimates. Probabilities are built from the fitted parameters and agree with <code><a href="https://chjackson.github.io/msm/reference/pmatrix.msm.html" class="external-link">msm::pmatrix.msm()</a></code> to machine precision (tested). Years in each state integrate the probabilities from the starting age. This differs from <code><a href="https://chjackson.github.io/msm/reference/totlos.msm.html" class="external-link">msm::totlos.msm()</a></code> with <code>fromt</code>, which assumes that the process starts at time 0 and, for models with age bands, does not carry the state distribution from one band to the next.</li>
+<li>
+<code><a href="../reference/wgh_msm_gap_check.html">wgh_msm_gap_check()</a></code> compares observed and expected persistence over intervals of about one and about two years, a check for misclassification.</li>
+<li>
+<code><a href="../reference/wgh_landmark_risk.html">wgh_landmark_risk()</a></code> builds a landmark risk chart (risk of a state some years ahead by current age and z-score) with cross-validation by child, falling back to simpler models when the flexible one separates. It has a <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code> method.</li>
+<li>
+<code><a href="../reference/wgh_flow_weight_transitions.html">wgh_flow_weight_transitions()</a></code> reproduces the weight-status transitions study (Ho 2026, manuscript under review) in one call, optionally with pubertal phase from individual APHV. <code><a href="../reference/wgh_references.html">wgh_references()</a></code> lists 15 studies, and <code><a href="../reference/wgh_use_pipeline.html">wgh_use_pipeline()</a></code> adds the flow as a target.</li>
+<li>New vignette <code><a href="../articles/weight-transitions.html">vignette("weight-transitions")</a></code>.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="corrections-1-1-0">Corrections<a class="anchor" aria-label="anchor" href="#corrections-1-1-0"></a></h3>
+<ul><li>WHO height-for-age and BMI-for-age z-scores under five years now switch sharply from the length table to the height table at 731 days, as the WHO standard does. Before, ages within a week of the second birthday were interpolated across the step, which moved z-scores by up to 0.13. They now agree with ‘anthro’ to its two-decimal rounding. The simulation engine keeps the earlier smooth lookup for generating true growth, so a seed gives the same measurements as in 1.0.1. The bundled <code>growdat</code> and <code>growdat2_mini</code> were rebuilt: only the stored z-scores changed, in 28 and 20 visits within days of the second or fifth birthday. The frozen growdat2 cohort of <code><a href="../reference/wgh_download.html">wgh_download()</a></code> is unchanged.</li>
+<li>
+<code><a href="../reference/wgh_simulate.html">wgh_simulate()</a></code> gives a message when <code>years</code> starts before a site opens and <code>site_open</code> is not set, because those years then have no visits. The long-follow-up examples, tests and vignettes now set <code>site_open</code>, so their cohorts are followed for the 14 school years that the text describes. A new section of <code><a href="../reference/wgh_simulate.html">?wgh_simulate</a></code> explains the setting.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="references-1-1-0">References<a class="anchor" aria-label="anchor" href="#references-1-1-0"></a></h3>
+<ul><li>
+<code><a href="../reference/wgh_references.html">wgh_references()</a></code>, the flow reports, help pages, vignettes and the <code>source</code> column of <code>wgh_targets</code> now cite the published versions of three studies: the pubertal growth spurt study (Frontiers in Endocrinology 2026;17:1965300), the BMI and height-for-age study (Scientific Reports, in press) and the malnutrition trends study (Journal of Preventive Medicine &amp; Public Health 2027;60(2), in press). The two papers in press keep their preprint DOI until the journal DOI is issued.</li>
+</ul></div>
+</div>
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="1.0.1" id="wegrowhealthr-101">WeGrowHealthR 1.0.1<a class="anchor" aria-label="anchor" href="#wegrowhealthr-101"></a></h2><p class="text-muted">CRAN release: 2026-12-09</p>
 <div class="section level3">
 <h3 id="changes-requested-in-the-cran-review-1-0-1">Changes requested in the CRAN review<a class="anchor" aria-label="anchor" href="#changes-requested-in-the-cran-review-1-0-1"></a></h3>
 <ul><li>

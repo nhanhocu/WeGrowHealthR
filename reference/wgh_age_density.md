@@ -3,8 +3,8 @@
 Counts children and visits in half-year bins and reports the first age
 (after the peak density) at which the number of children falls below a
 share of its peak. Mean curves are unreliable beyond that age and the
-package trims velocity plots there (Ho et al. 2026, medRxiv
-2026.07.26.26358986).
+package trims velocity plots there (Ho et al. 2026, Front Endocrinol
+17:1965300).
 
 ## Usage
 

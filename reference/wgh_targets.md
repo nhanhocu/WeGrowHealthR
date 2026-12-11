@@ -20,10 +20,10 @@ the preset, or kept out as an independent check).
 
 ## Source
 
-Ho et al. (2026, Sci Rep 16:7515), Ho et al. (2026, medRxiv
-2026.07.26.26358982), Ho et al. (2026, medRxiv 2026.07.26.26358986), Ho
-(2026, medRxiv 2026.09.08.26362487) and Ho (2026, medRxiv
-2026.09.05.26362315). Full citations:
+Ho et al. (2026, Sci Rep 16:7515), Ho et al. (2027, J Prev Med Public
+Health, in press), Ho et al. (2026, Front Endocrinol 17:1965300), Ho
+(2026, Sci Rep, in press) and Ho (2026, medRxiv 2026.09.05.26362315).
+Full citations:
 [`wgh_references()`](https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_references.md).
 
 ## Examples
@@ -41,14 +41,14 @@ head(wgh_targets)
 #> 6 Overweight or obesity, 5 to 18… Male       47.7    42    53 %     Ho et… TRUE 
 table(wgh_targets$source)
 #> 
-#>        Ho 2026, medRxiv 2026.09.05.26362315 
-#>                                           1 
-#>        Ho 2026, medRxiv 2026.09.08.26362487 
-#>                                           4 
-#>             Ho et al. 2026, Sci Rep 16:7515 
-#>                                          17 
-#> Ho et al. 2026, medRxiv 2026.07.26.26358982 
-#>                                           2 
-#> Ho et al. 2026, medRxiv 2026.07.26.26358986 
-#>                                           8 
+#>                         Ho 2026, Sci Rep, in press 
+#>                                                  4 
+#>               Ho 2026, medRxiv 2026.09.05.26362315 
+#>                                                  1 
+#>        Ho et al. 2026, Front Endocrinol 17:1965300 
+#>                                                  8 
+#>                    Ho et al. 2026, Sci Rep 16:7515 
+#>                                                 17 
+#> Ho et al. 2027, J Prev Med Public Health, in press 
+#>                                                  2 
 ```

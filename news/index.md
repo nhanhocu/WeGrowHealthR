@@ -1,6 +1,135 @@
 # Changelog
 
+## WeGrowHealthR 1.1.0
+
+This release adds the methods of the revised books (individual growth
+monitoring, from Chapter 6 of the first book and Chapters 7, 15 and 16
+of the advanced companion) and a fifteenth study flow, on weight-status
+transitions.
+
+### Monitoring individual growth (new)
+
+- [`wgh_cohort_z_model()`](https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_cohort_z_model.md)
+  and
+  [`wgh_cohort_z()`](https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_cohort_z_model.md)
+  standardise a reference z-score against the cohort itself (smoothed
+  mean and SD by age within sex), so that monitoring formulas apply to a
+  population that differs from the WHO reference. The result converts
+  back to centimetres.
+- [`wgh_age_correlation()`](https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_age_correlation.md)
+  estimates the correlation between z-scores at two ages from all pairs
+  of visits, smoothed on the Fisher scale by interval and mean age, and
+  [`wgh_r_between()`](https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_age_correlation.md)
+  returns it for any pair of ages.
+- [`wgh_conditional_gain()`](https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_conditional_gain.md)
+  computes the conditional SDS gain, and
+  [`wgh_monitor()`](https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_monitor.md)
+  applies it to consecutive visit pairs with a calibration summary and
+  flags from the conditional rule and a centile-crossing rule.
+- [`wgh_thrive_lines()`](https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_thrive_lines.md)
+  draws thrive lines on the measurement scale.
+- [`wgh_adaptive_chart()`](https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_adaptive_chart.md)
+  gives a child’s personal reference band from all earlier visits (the
+  adaptive growth chart). With one earlier visit it reduces to the
+  conditional SDS gain.
+- [`wgh_curve_match()`](https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_curve_match.md)
+  predicts quantiles from the most similar children (curve matching), in
+  the format of
+  [`wgh_score()`](https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_score.md).
+- [`wgh_flag_rates()`](https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_flag_rates.md)
+  simulates the false alarms of the conditional and crossing rules in
+  healthy children, optionally with measurement error.
+- New vignette
+  [`vignette("monitoring")`](https://nhanhocu.github.io/WeGrowHealthR/articles/monitoring.md).
+
+### Weight-status transitions (new)
+
+- [`wgh_weight_states()`](https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_weight_states.md)
+  classifies visits into WHO 2007 BMI-for-age states (not overweight,
+  overweight, obesity, optionally severe obesity).
+- [`wgh_confirm_states()`](https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_confirm_states.md)
+  resets one-visit changes and drops unconfirmed final changes.
+- [`wgh_msm_age_bands()`](https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_msm_age_bands.md)
+  applies a pre-specified rule that merges sparse age bands until each
+  has enough moves of every type, and logs every merge.
+- [`wgh_msm_age()`](https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_msm_age.md)
+  fits multistate models on the age scale with rates that change between
+  age bands, as observed states, as a hidden Markov model with
+  misclassification between adjacent states, or with an absorbing state.
+  Covariate effects can be shared within the upward and the downward
+  direction. Convergence, the Hessian and the largest rate are recorded.
+- [`wgh_msm_probs()`](https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_msm_probs.md),
+  [`wgh_weight_rates()`](https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_msm_probs.md)
+  and
+  [`wgh_msm_years_in_state()`](https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_msm_probs.md)
+  give transition probabilities, annual incidence and remission by age
+  band, and expected years in each state, with intervals from draws of
+  the parameter estimates. Probabilities are built from the fitted
+  parameters and agree with
+  [`msm::pmatrix.msm()`](https://chjackson.github.io/msm/reference/pmatrix.msm.html)
+  to machine precision (tested). Years in each state integrate the
+  probabilities from the starting age. This differs from
+  [`msm::totlos.msm()`](https://chjackson.github.io/msm/reference/totlos.msm.html)
+  with `fromt`, which assumes that the process starts at time 0 and, for
+  models with age bands, does not carry the state distribution from one
+  band to the next.
+- [`wgh_msm_gap_check()`](https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_msm_gap_check.md)
+  compares observed and expected persistence over intervals of about one
+  and about two years, a check for misclassification.
+- [`wgh_landmark_risk()`](https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_landmark_risk.md)
+  builds a landmark risk chart (risk of a state some years ahead by
+  current age and z-score) with cross-validation by child, falling back
+  to simpler models when the flexible one separates. It has a
+  [`plot()`](https://rdrr.io/r/graphics/plot.default.html) method.
+- [`wgh_flow_weight_transitions()`](https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_flow_weight_transitions.md)
+  reproduces the weight-status transitions study (Ho 2026, manuscript
+  under review) in one call, optionally with pubertal phase from
+  individual APHV.
+  [`wgh_references()`](https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_references.md)
+  lists 15 studies, and
+  [`wgh_use_pipeline()`](https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_use_pipeline.md)
+  adds the flow as a target.
+- New vignette
+  [`vignette("weight-transitions")`](https://nhanhocu.github.io/WeGrowHealthR/articles/weight-transitions.md).
+
+### Corrections
+
+- WHO height-for-age and BMI-for-age z-scores under five years now
+  switch sharply from the length table to the height table at 731 days,
+  as the WHO standard does. Before, ages within a week of the second
+  birthday were interpolated across the step, which moved z-scores by up
+  to 0.13. They now agree with ‘anthro’ to its two-decimal rounding. The
+  simulation engine keeps the earlier smooth lookup for generating true
+  growth, so a seed gives the same measurements as in 1.0.1. The bundled
+  `growdat` and `growdat2_mini` were rebuilt: only the stored z-scores
+  changed, in 28 and 20 visits within days of the second or fifth
+  birthday. The frozen growdat2 cohort of
+  [`wgh_download()`](https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_download.md)
+  is unchanged.
+- [`wgh_simulate()`](https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_simulate.md)
+  gives a message when `years` starts before a site opens and
+  `site_open` is not set, because those years then have no visits. The
+  long-follow-up examples, tests and vignettes now set `site_open`, so
+  their cohorts are followed for the 14 school years that the text
+  describes. A new section of
+  [`?wgh_simulate`](https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_simulate.md)
+  explains the setting.
+
+### References
+
+- [`wgh_references()`](https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_references.md),
+  the flow reports, help pages, vignettes and the `source` column of
+  `wgh_targets` now cite the published versions of three studies: the
+  pubertal growth spurt study (Frontiers in Endocrinology
+  2026;17:1965300), the BMI and height-for-age study (Scientific
+  Reports, in press) and the malnutrition trends study (Journal of
+  Preventive Medicine & Public Health 2027;60(2), in press). The two
+  papers in press keep their preprint DOI until the journal DOI is
+  issued.
+
 ## WeGrowHealthR 1.0.1
+
+CRAN release: 2026-12-09
 
 ### Changes requested in the CRAN review
 

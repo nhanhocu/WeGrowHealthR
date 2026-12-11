@@ -12,11 +12,11 @@ Source:
 [`inst/CITATION`](https://github.com/nhanhocu/WeGrowHealthR/blob/master/inst/CITATION)
 
 Ho NT (2026). WeGrowHealthR: Child Growth Data Analysis, Modelling and
-Reproducible Workflows. R package version 1.0.1.
+Reproducible Workflows. R package version 1.1.0.
 
     @Manual{,
       title = {WeGrowHealthR: Child Growth Data Analysis, Modelling and Reproducible Workflows},
       author = {Nhan Thi Ho},
       year = {2026},
-      note = {R package version 1.0.1},
+      note = {R package version 1.1.0},
     }

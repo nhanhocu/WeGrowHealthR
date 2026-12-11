@@ -1,4 +1,4 @@
-# Flow: the pubertal growth spurt by SITAR (Ho et al. 2026, medRxiv 2026.07.26.26358986)
+# Flow: the pubertal growth spurt by SITAR (Ho et al. 2026, Front Endocrinol 17:1965300)
 
 Age-density check, a SITAR model for boys (6 to 18 years) and a
 rule-based choice between three female specifications (6 to 16 years, 6
@@ -60,11 +60,12 @@ whose `models` hold the SITAR fits and `tables` include
 # (such as growdat2_mini) the girls' model is barely identifiable and slow.
 long <- wgh_simulate(2500, seed = 1, years = 2012:2025, missing_years = integer(),
                      dropout = c(intercept = -4, age = 0), entry_first_prob = 0.9,
+                     site_open = c(Site1 = 2012, Site2 = 2012, Site3 = 2012),
                      style = "book2")$visits
 rep <- wgh_flow_pubertal_spurt(long, mode = "dev")
 rep
 #> 
-#> ── Pubertal growth spurt by SITAR (Ho et al. 2026, medRxiv 2026.07.26.26358986) ──
+#> ── Pubertal growth spurt by SITAR (Ho et al. 2026, Front Endocrinol 17:1965300) ──
 #> 
 #> Tables (7): age_density, model_diagnostics, aphv_phv_population,
 #> individual_effects, individual_summary, timing_models, early_timing_logistic

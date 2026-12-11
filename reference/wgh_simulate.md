@@ -96,6 +96,16 @@ Two presets are provided (see
 - `"reference"` keeps the WHO-like settings of Book 2 Chapter 3, useful
   for teaching simulation and for known-truth exercises.
 
+## Long follow-up
+
+The sites of both presets open in 2018 (`site_open`), so setting
+`years = 2012:2025` alone adds no visits before 2018. For a cohort
+followed for 14 school years, which prediction and pubertal spurt
+analyses need, set `site_open` too:
+`wgh_simulate(..., years = 2012:2025, site_open = c(Site1 = 2012, Site2 = 2012, Site3 = 2012))`.
+A message says so when `years` starts before a site opens and
+`site_open` is not given.
+
 ## See also
 
 [`wgh_preset()`](https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_preset.md),
@@ -123,4 +133,10 @@ head(sim$visits)
 #> 5 C000008 Female Site1 2017-04-06      2019 2019-11-16  2.61   92     14.6  17.2
 #> 6 C000008 Female Site1 2017-04-06      2022 2022-09-23  5.46  113.    21.5  16.8
 #> # ℹ 3 more variables: haz <dbl>, waz <dbl>, baz <dbl>
+
+# 14 school years of follow-up: open the sites in 2012 as well
+long <- wgh_simulate(2000, seed = 1, years = 2012:2025, missing_years = integer(),
+                     site_open = c(Site1 = 2012, Site2 = 2012, Site3 = 2012))
+range(long$visits$yearvisit)
+#> [1] 2012 2025
 ```

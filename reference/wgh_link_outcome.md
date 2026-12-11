@@ -72,8 +72,8 @@ if (requireNamespace("mclust", quietly = TRUE)) {
   wgh_link_outcome(ph, late, "haz_late", B = 20)
 }
 #> # A tibble: 1 × 4
-#>   term               estimate lower upper
-#>   <chr>                 <dbl> <dbl> <dbl>
-#> 1 phenotypeAverage 1    0.230 0.177 0.317
+#>   term             estimate lower upper
+#>   <chr>               <dbl> <dbl> <dbl>
+#> 1 phenotypeAverage    0.457 0.378 0.560
 # }
 ```

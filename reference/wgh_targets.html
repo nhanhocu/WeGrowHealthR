@@ -15,7 +15,7 @@ figures, not to reproduce them."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">WeGrowHealthR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -29,6 +29,7 @@ figures, not to reproduce them."></head><body>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/getting-started.html">Getting started with WeGrowHealthR</a></li>
     <li><a class="dropdown-item" href="../articles/growth-curves.html">SITAR growth curves and the pubertal growth spurt</a></li>
     <li><a class="dropdown-item" href="../articles/growth-distributions.html">Growth distributions: quantile models, growth inequality and conditional references</a></li>
+    <li><a class="dropdown-item" href="../articles/monitoring.html">Monitoring individual growth: conditional gain, thrive lines and adaptive charts</a></li>
     <li><a class="dropdown-item" href="../articles/parallel-computing.html">Parallel computing</a></li>
     <li><a class="dropdown-item" href="../articles/phenotypes-states.html">Growth phenotypes, canalization and multistate models</a></li>
     <li><a class="dropdown-item" href="../articles/prediction.html">Predicting late-adolescent height and explaining predictions</a></li>
@@ -36,6 +37,7 @@ figures, not to reproduce them."></head><body>
     <li><a class="dropdown-item" href="../articles/simulated-data.html">The simulated teaching cohorts</a></li>
     <li><a class="dropdown-item" href="../articles/trajectories.html">Prepubertal BMI and the height trajectory</a></li>
     <li><a class="dropdown-item" href="../articles/trends-malnutrition.html">Secular trends, prevalence and the double burden of malnutrition</a></li>
+    <li><a class="dropdown-item" href="../articles/weight-transitions.html">Weight-status transitions: incidence, persistence and remission</a></li>
   </ul></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
@@ -75,10 +77,10 @@ setting the preset, or kept out as an independent check).</p>
     </div>
     <div class="section level2">
     <h2 id="source">Source<a class="anchor" aria-label="anchor" href="#source"></a></h2>
-    <p>Ho et al. (2026, Sci Rep 16:7515), Ho et al. (2026, medRxiv
-2026.07.26.26358982), Ho et al. (2026, medRxiv 2026.07.26.26358986), Ho
-(2026, medRxiv 2026.09.08.26362487) and Ho (2026, medRxiv
-2026.09.05.26362315). Full citations: <code><a href="wgh_references.html">wgh_references()</a></code>.</p>
+    <p>Ho et al. (2026, Sci Rep 16:7515), Ho et al. (2027, J Prev Med
+Public Health, in press), Ho et al. (2026, Front Endocrinol 17:1965300),
+Ho (2026, Sci Rep, in press) and Ho (2026, medRxiv 2026.09.05.26362315).
+Full citations: <code><a href="wgh_references.html">wgh_references()</a></code>.</p>
     </div>
 
     <div class="section level2">
@@ -95,16 +97,16 @@ setting the preset, or kept out as an independent check).</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">6</span> Overweight or obesity, 5 to 18… Male       47.7    42    53 %     Ho et… TRUE </span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span><span class="va">wgh_targets</span><span class="op">$</span><span class="va">source</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>        Ho 2026, medRxiv 2026.09.05.26362315 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>                                           1 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>        Ho 2026, medRxiv 2026.09.08.26362487 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>                                           4 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>             Ho et al. 2026, Sci Rep 16:7515 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>                                          17 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Ho et al. 2026, medRxiv 2026.07.26.26358982 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>                                           2 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Ho et al. 2026, medRxiv 2026.07.26.26358986 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>                                           8 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                         Ho 2026, Sci Rep, in press </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                                                  4 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>               Ho 2026, medRxiv 2026.09.05.26362315 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                                                  1 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>        Ho et al. 2026, Front Endocrinol 17:1965300 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                                                  8 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                    Ho et al. 2026, Sci Rep 16:7515 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                                                 17 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Ho et al. 2027, J Prev Med Public Health, in press </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                                                  2 </span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

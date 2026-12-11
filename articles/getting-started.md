@@ -508,7 +508,7 @@ the status of each model (fitted, failed or skipped, with the reason).
 rep <- wgh_flow_malnutrition_trends(growdat, mode = "dev")
 rep
 #> 
-#> ── Stunting, thinness, obesity and double burden (Ho et al. 2026, medRxiv 2026.07.26.26358982) ──
+#> ── Stunting, thinness, obesity and double burden (Ho et al. 2027, J Prev Med Public Health, in press) ──
 #> 
 #> Tables (6): table1, prevalence_by_year, trend_tests, gee_odds_ratios,
 #> double_burden, median_by_site
@@ -550,7 +550,7 @@ wgh_export(rep, "malnutrition_results")       # Excel workbook, TIFF and PDF fig
 - [`vignette("simulated-data")`](https://nhanhocu.github.io/WeGrowHealthR/articles/simulated-data.md)
   and
   [`vignette("reproducing-the-program")`](https://nhanhocu.github.io/WeGrowHealthR/articles/reproducing-the-program.md),
-  which runs all 14 study flows.
+  which runs all 15 study flows.
 - [`vignette("parallel-computing")`](https://nhanhocu.github.io/WeGrowHealthR/articles/parallel-computing.md):
   running bootstraps, quantile grids and cross-validation on several
   cores with identical results.

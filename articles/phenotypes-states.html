@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">WeGrowHealthR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -35,6 +35,7 @@
 <li><a class="dropdown-item" href="../articles/getting-started.html">Getting started with WeGrowHealthR</a></li>
     <li><a class="dropdown-item" href="../articles/growth-curves.html">SITAR growth curves and the pubertal growth spurt</a></li>
     <li><a class="dropdown-item" href="../articles/growth-distributions.html">Growth distributions: quantile models, growth inequality and conditional references</a></li>
+    <li><a class="dropdown-item" href="../articles/monitoring.html">Monitoring individual growth: conditional gain, thrive lines and adaptive charts</a></li>
     <li><a class="dropdown-item" href="../articles/parallel-computing.html">Parallel computing</a></li>
     <li><a class="dropdown-item" href="../articles/phenotypes-states.html">Growth phenotypes, canalization and multistate models</a></li>
     <li><a class="dropdown-item" href="../articles/prediction.html">Predicting late-adolescent height and explaining predictions</a></li>
@@ -42,6 +43,7 @@
     <li><a class="dropdown-item" href="../articles/simulated-data.html">The simulated teaching cohorts</a></li>
     <li><a class="dropdown-item" href="../articles/trajectories.html">Prepubertal BMI and the height trajectory</a></li>
     <li><a class="dropdown-item" href="../articles/trends-malnutrition.html">Secular trends, prevalence and the double burden of malnutrition</a></li>
+    <li><a class="dropdown-item" href="../articles/weight-transitions.html">Weight-status transitions: incidence, persistence and remission</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
@@ -102,9 +104,10 @@ a simulated cohort followed for 14 school years with little dropout (see
 <span><span class="fu"><a href="../reference/wgh_config.html">wgh_config</a></span><span class="op">(</span><span class="st">"dev"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; WeGrowHealthR run mode: dev</span></span>
 <span><span class="va">long</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/wgh_simulate.html">wgh_simulate</a></span><span class="op">(</span><span class="fl">8000</span>, seed <span class="op">=</span> <span class="fl">7</span>, years <span class="op">=</span> <span class="fl">2012</span><span class="op">:</span><span class="fl">2025</span>, missing_years <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/integer.html" class="external-link">integer</a></span><span class="op">(</span><span class="op">)</span>,</span>
-<span>                     dropout <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>intercept <span class="op">=</span> <span class="op">-</span><span class="fl">4</span>, age <span class="op">=</span> <span class="fl">0</span><span class="op">)</span>, entry_first_prob <span class="op">=</span> <span class="fl">0.9</span><span class="op">)</span><span class="op">$</span><span class="va">visits</span></span>
+<span>                     dropout <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>intercept <span class="op">=</span> <span class="op">-</span><span class="fl">4</span>, age <span class="op">=</span> <span class="fl">0</span><span class="op">)</span>, entry_first_prob <span class="op">=</span> <span class="fl">0.9</span>,</span>
+<span>                     site_open <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>Site1 <span class="op">=</span> <span class="fl">2012</span>, Site2 <span class="op">=</span> <span class="fl">2012</span>, Site3 <span class="op">=</span> <span class="fl">2012</span><span class="op">)</span><span class="op">)</span><span class="op">$</span><span class="va">visits</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="va">long</span><span class="op">$</span><span class="va">pid</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 5664</span></span></code></pre></div>
+<span><span class="co">#&gt; [1] 7589</span></span></code></pre></div>
 <div class="section level2">
 <h2 id="summarising-trajectories-with-functional-pca">1. Summarising trajectories with functional PCA<a class="anchor" aria-label="anchor" href="#summarising-trajectories-with-functional-pca"></a>
 </h2>
@@ -120,17 +123,17 @@ the components must explain.</p>
 <code class="sourceCode R"><span><span class="va">girls</span> <span class="op">&lt;-</span> <span class="va">long</span><span class="op">[</span><span class="va">long</span><span class="op">$</span><span class="va">sex</span> <span class="op">==</span> <span class="st">"Female"</span>, <span class="op">]</span></span>
 <span><span class="va">fp</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/wgh_fpca.html">wgh_fpca</a></span><span class="op">(</span><span class="va">girls</span>, age_range <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">5</span>, <span class="fl">18</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">fp</span><span class="op">$</span><span class="va">fve</span></span>
-<span><span class="co">#&gt; [1] 0.6560494 0.9310798 0.9989827</span></span>
+<span><span class="co">#&gt; [1] 0.7657846 0.9575546</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">fp</span><span class="op">$</span><span class="va">scores</span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 6 x 5</span></span>
-<span><span class="co">#&gt;   id      sex      fpc1     fpc2   fpc3</span></span>
-<span><span class="co">#&gt;   &lt;chr&gt;   &lt;fct&gt;   &lt;dbl&gt;    &lt;dbl&gt;  &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 C000001 Female  2.45   0.337    0.472</span></span>
-<span><span class="co">#&gt; 2 C000008 Female -0.174 -1.09    -1.11 </span></span>
-<span><span class="co">#&gt; 3 C000013 Female -1.20   0.829    0.133</span></span>
-<span><span class="co">#&gt; 4 C000021 Female -2.93  -0.214    1.02 </span></span>
-<span><span class="co">#&gt; 5 C000029 Female  3.15   0.00437  0.365</span></span>
-<span><span class="co">#&gt; 6 C000031 Female -0.725 -2.13    -0.910</span></span></code></pre></div>
+<span><span class="co">#&gt; # A tibble: 6 x 4</span></span>
+<span><span class="co">#&gt;   id      sex      fpc1     fpc2</span></span>
+<span><span class="co">#&gt;   &lt;chr&gt;   &lt;fct&gt;   &lt;dbl&gt;    &lt;dbl&gt;</span></span>
+<span><span class="co">#&gt; 1 C000001 Female  2.79   1.16   </span></span>
+<span><span class="co">#&gt; 2 C000008 Female  0.846 -1.64   </span></span>
+<span><span class="co">#&gt; 3 C000013 Female -1.46   0.217  </span></span>
+<span><span class="co">#&gt; 4 C000017 Female  4.93  -0.00727</span></span>
+<span><span class="co">#&gt; 5 C000021 Female -3.66   1.87   </span></span>
+<span><span class="co">#&gt; 6 C000027 Female  0.228  0.667</span></span></code></pre></div>
 <p><code>fve</code> is the cumulative share of variance explained by the
 components. The first component (<code>fpc1</code>) is usually overall
 level (tall or short throughout), and the second a change in level with
@@ -143,17 +146,17 @@ age (catching up or falling behind).</p>
 SITAR measures (<code><a href="../articles/growth-curves.html">vignette("growth-curves")</a></code>).</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/wgh_fit_sitar.html">wgh_fit_sitar</a></span><span class="op">(</span><span class="va">girls</span>, df <span class="op">=</span> <span class="fl">4</span>, age_range <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">6</span>, <span class="fl">16</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; SITAR fitted to a random 1000 of 1203 children (run mode "dev").</span></span>
+<span><span class="co">#&gt; SITAR fitted to a random 1000 of 1968 children (run mode "dev").</span></span>
 <span><span class="va">eff</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/wgh_sitar_effects.html">wgh_sitar_effects</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span></span>
 <span><span class="va">feat</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/merge.html" class="external-link">merge</a></span><span class="op">(</span><span class="va">fp</span><span class="op">$</span><span class="va">scores</span>, <span class="va">eff</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"id"</span>, <span class="st">"a"</span>, <span class="st">"b"</span>, <span class="st">"c"</span><span class="op">)</span><span class="op">]</span>, by <span class="op">=</span> <span class="st">"id"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">feat</span><span class="op">)</span></span>
-<span><span class="co">#&gt;        id    sex       fpc1         fpc2       fpc3          a          b           c</span></span>
-<span><span class="co">#&gt; 1 C000008 Female -0.1740718 -1.089256578 -1.1064218   6.725747  1.3993209 -0.15715992</span></span>
-<span><span class="co">#&gt; 2 C000021 Female -2.9321896 -0.213685529  1.0236519 -11.742932 -1.0800851  0.08992150</span></span>
-<span><span class="co">#&gt; 3 C000029 Female  3.1490619  0.004374539  0.3645803   5.000962 -0.1378443  0.09131556</span></span>
-<span><span class="co">#&gt; 4 C000031 Female -0.7251193 -2.134537897 -0.9103852   7.568388  1.7988658 -0.11386548</span></span>
-<span><span class="co">#&gt; 5 C000043 Female -0.8042063  0.378626049  0.2431304  -3.450238 -0.2361255  0.03392146</span></span>
-<span><span class="co">#&gt; 6 C000049 Female  2.3671544 -0.260595558  0.1161995   5.126203  0.1124899  0.02968320</span></span></code></pre></div>
+<span><span class="co">#&gt;        id    sex       fpc1        fpc2           a          b           c</span></span>
+<span><span class="co">#&gt; 1 C000017 Female  4.9308331 -0.00727202   7.3909017 -0.2567650 -0.04087735</span></span>
+<span><span class="co">#&gt; 2 C000021 Female -3.6604780  1.87021445 -11.5698956 -1.2945864  0.15728265</span></span>
+<span><span class="co">#&gt; 3 C000027 Female  0.2281664  0.66711429  -1.6574648 -0.5521594  0.04899438</span></span>
+<span><span class="co">#&gt; 4 C000038 Female -1.5490071 -1.01155224  -0.6698238  0.4295289 -0.04279971</span></span>
+<span><span class="co">#&gt; 5 C000039 Female -0.8300285 -1.20802254   2.9945717  0.8792443 -0.04182023</span></span>
+<span><span class="co">#&gt; 6 C000043 Female -0.4380622  0.31433912  -2.2522381 -0.4035887  0.03298134</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="clustering">3. Clustering<a class="anchor" aria-label="anchor" href="#clustering"></a>
@@ -171,23 +174,24 @@ already describes overall level.</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">cl</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/wgh_name_phenotypes.html">wgh_name_phenotypes</a></span><span class="op">(</span><span class="fu"><a href="../reference/wgh_cluster.html">wgh_cluster</a></span><span class="op">(</span><span class="va">feat</span>, vars <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"fpc1"</span>, <span class="st">"fpc2"</span>, <span class="st">"b"</span>, <span class="st">"c"</span><span class="op">)</span>, G <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">8</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">cl</span></span>
-<span><span class="co">#&gt; &lt;wgh_phenotypes&gt;: 5 clusters (VVV) chosen by BIC for 868 children</span></span>
+<span><span class="co">#&gt; &lt;wgh_phenotypes&gt;: 5 clusters (VVV) chosen by BIC for 915 children</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt;        Late, slow           Average Tall, early, fast         Average 1      Late, slow 1 </span></span>
-<span><span class="co">#&gt;              30.1              21.7              20.5              20.4               7.4</span></span>
+<span><span class="co">#&gt; Early, fast        Slow     Average   Average 1  Late, slow </span></span>
+<span><span class="co">#&gt;        20.3        23.7        32.0        12.7        11.3</span></span>
 <span><span class="va">cl</span><span class="op">$</span><span class="va">centroids</span></span>
 <span><span class="co">#&gt; # A tibble: 5 x 7</span></span>
-<span><span class="co">#&gt;   cluster name               share   fpc1   fpc2       b       c</span></span>
-<span><span class="co">#&gt;     &lt;dbl&gt; &lt;chr&gt;              &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;   &lt;dbl&gt;   &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1       1 Late, slow        0.301  -0.338 -0.966  0.865  -0.793 </span></span>
-<span><span class="co">#&gt; 2       2 Average           0.217  -0.261 -0.170 -0.483   0.223 </span></span>
-<span><span class="co">#&gt; 3       3 Tall, early, fast 0.205   0.807  0.981 -0.974   1.22  </span></span>
-<span><span class="co">#&gt; 4       4 Average 1         0.204  -0.135  0.484 -0.0520 -0.0210</span></span>
-<span><span class="co">#&gt; 5       5 Late, slow 1      0.0737  0.274  0.374  0.746  -0.748</span></span></code></pre></div>
+<span><span class="co">#&gt;   cluster name        share    fpc1   fpc2       b      c</span></span>
+<span><span class="co">#&gt;     &lt;dbl&gt; &lt;chr&gt;       &lt;dbl&gt;   &lt;dbl&gt;  &lt;dbl&gt;   &lt;dbl&gt;  &lt;dbl&gt;</span></span>
+<span><span class="co">#&gt; 1       1 Early, fast 0.203  0.477   1.24  -0.976   1.29 </span></span>
+<span><span class="co">#&gt; 2       2 Slow        0.237 -0.157  -0.679  0.482  -0.787</span></span>
+<span><span class="co">#&gt; 3       3 Average     0.320 -0.0207  0.232 -0.368   0.230</span></span>
+<span><span class="co">#&gt; 4       4 Average 1   0.127 -0.450   0.129 -0.0916 -0.210</span></span>
+<span><span class="co">#&gt; 5       5 Late, slow  0.113  0.0353 -1.62   1.90   -1.09</span></span></code></pre></div>
 <p>The centroids are in standard deviation units. A phenotype named
-“Tall, early, fast” has a high <code>fpc1</code>, a negative timing
-<code>b</code> and a positive intensity <code>c</code>. Clusters close
-to the mean on every feature are called “Average” and numbered.</p>
+“Early, fast” has a negative timing <code>b</code> and a positive
+intensity <code>c</code>, and its name would start with “Tall” if its
+<code>fpc1</code> were also high. Clusters close to the mean on every
+feature are called “Average” and numbered.</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/wgh_plot_phenotypes.html">wgh_plot_phenotypes</a></span><span class="op">(</span><span class="va">cl</span>, <span class="va">girls</span><span class="op">[</span><span class="va">girls</span><span class="op">$</span><span class="va">age</span> <span class="op">&gt;=</span> <span class="fl">5</span>, <span class="op">]</span>, <span class="st">"haz"</span>, show_children <span class="op">=</span> <span class="fl">15</span><span class="op">)</span></span></code></pre></div>
 <div class="figure">
@@ -209,25 +213,25 @@ which phenotypes merge or split.</p>
 <code class="sourceCode R"><span><span class="va">st</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/wgh_cluster_neighbours.html">wgh_cluster_stability</a></span><span class="op">(</span><span class="va">cl</span>, B <span class="op">=</span> <span class="fl">20</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/attr.html" class="external-link">attr</a></span><span class="op">(</span><span class="va">st</span>, <span class="st">"summary"</span><span class="op">)</span></span>
 <span><span class="co">#&gt;      median  lower.2.5% upper.97.5% </span></span>
-<span><span class="co">#&gt;   0.3947005   0.1902214   0.5457367</span></span>
+<span><span class="co">#&gt;   0.3877381   0.2560581   0.6939191</span></span>
 <span><span class="fu"><a href="../reference/wgh_cluster_neighbours.html">wgh_cluster_neighbours</a></span><span class="op">(</span><span class="va">cl</span><span class="op">)</span></span>
 <span><span class="co">#&gt; $G4</span></span>
 <span><span class="co">#&gt;         neighbour</span></span>
 <span><span class="co">#&gt; original   1   2   3   4</span></span>
-<span><span class="co">#&gt;        1  96   4 123  38</span></span>
-<span><span class="co">#&gt;        2   2  23 160   3</span></span>
-<span><span class="co">#&gt;        3   1 161   7   9</span></span>
-<span><span class="co">#&gt;        4   0   1   3 173</span></span>
-<span><span class="co">#&gt;        5  45   7   3   9</span></span>
+<span><span class="co">#&gt;        1 149   2  35   0</span></span>
+<span><span class="co">#&gt;        2   1 131  37  48</span></span>
+<span><span class="co">#&gt;        3  41 244   6   2</span></span>
+<span><span class="co">#&gt;        4   1  35  77   3</span></span>
+<span><span class="co">#&gt;        5   0   3   0 100</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; $G6</span></span>
 <span><span class="co">#&gt;         neighbour</span></span>
 <span><span class="co">#&gt; original   1   2   3   4   5   6</span></span>
-<span><span class="co">#&gt;        1  40  42   0   6  81  92</span></span>
-<span><span class="co">#&gt;        2   0 171   0   0  17   0</span></span>
-<span><span class="co">#&gt;        3   1   2 158   5  12   0</span></span>
-<span><span class="co">#&gt;        4   0   1   0 169   7   0</span></span>
-<span><span class="co">#&gt;        5  28   7   3  11   0  15</span></span></code></pre></div>
+<span><span class="co">#&gt;        1 141   0  41   2   2   0</span></span>
+<span><span class="co">#&gt;        2   0  45   3   2 167   0</span></span>
+<span><span class="co">#&gt;        3   0  83 203   2   5   0</span></span>
+<span><span class="co">#&gt;        4   0   4   5 107   0   0</span></span>
+<span><span class="co">#&gt;        5   0  10   0   1  11  81</span></span></code></pre></div>
 <p><code><a href="../reference/wgh_validate_phenotypes.html">wgh_validate_phenotypes()</a></code> checks the phenotypes against
 characteristics that were not used to build them, here prepubertal BMI
 category and site, with a multinomial model and a likelihood ratio test
@@ -240,8 +244,8 @@ for each:</p>
 <span><span class="co">#&gt; # A tibble: 2 x 4</span></span>
 <span><span class="co">#&gt;   covariate    LR    df p_value</span></span>
 <span><span class="co">#&gt;   &lt;chr&gt;     &lt;dbl&gt; &lt;dbl&gt;   &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 pre_cat   23.5      8 0.00281</span></span>
-<span><span class="co">#&gt; 2 site       6.59     8 0.582</span></span></code></pre></div>
+<span><span class="co">#&gt; 1 pre_cat   16.3      8  0.0381</span></span>
+<span><span class="co">#&gt; 2 site       6.97     8  0.539</span></span></code></pre></div>
 <p>A small p-value for prepubertal BMI, as here, means the phenotypes
 differ in BMI before puberty, although BMI was not a clustering feature.
 Site should not differ, so a small p-value there would point to a data
@@ -263,21 +267,20 @@ dose-response model.</p>
 <span><span class="va">late</span><span class="op">$</span><span class="va">ow_ob_late</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/integer.html" class="external-link">as.integer</a></span><span class="op">(</span><span class="va">late</span><span class="op">$</span><span class="va">baz_late</span> <span class="op">&gt;</span> <span class="fl">1</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/wgh_link_outcome.html">wgh_link_outcome</a></span><span class="op">(</span><span class="va">cl</span>, <span class="va">late</span>, <span class="st">"haz_late"</span>, B <span class="op">=</span> <span class="fl">50</span><span class="op">)</span></span>
 <span><span class="co">#&gt; # A tibble: 4 x 4</span></span>
-<span><span class="co">#&gt;   term                       estimate  lower  upper</span></span>
-<span><span class="co">#&gt;   &lt;chr&gt;                         &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 phenotypeLate, slow          0.718   0.585 0.891 </span></span>
-<span><span class="co">#&gt; 2 phenotypeAverage            -0.175  -0.366 0.0275</span></span>
-<span><span class="co">#&gt; 3 phenotypeTall, early, fast   0.486   0.241 0.804 </span></span>
-<span><span class="co">#&gt; 4 phenotypeLate, slow 1        0.0975 -0.110 0.352</span></span>
+<span><span class="co">#&gt;   term                 estimate  lower  upper</span></span>
+<span><span class="co">#&gt;   &lt;chr&gt;                   &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;</span></span>
+<span><span class="co">#&gt; 1 phenotypeEarly, fast   0.0355 -0.244  0.578</span></span>
+<span><span class="co">#&gt; 2 phenotypeSlow          0.282   0.179  0.441</span></span>
+<span><span class="co">#&gt; 3 phenotypeAverage 1    -0.306  -0.479 -0.142</span></span>
+<span><span class="co">#&gt; 4 phenotypeLate, slow    0.947   0.843  1.09</span></span>
 <span><span class="fu"><a href="../reference/wgh_link_outcome.html">wgh_link_outcome</a></span><span class="op">(</span><span class="va">cl</span>, <span class="va">late</span>, <span class="st">"ow_ob_late"</span>, B <span class="op">=</span> <span class="fl">50</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Warning: Fewer than 5 outcome events in phenotype(s) Average, Late, slow 1: estimates are unstable.</span></span>
 <span><span class="co">#&gt; # A tibble: 4 x 7</span></span>
-<span><span class="co">#&gt;   term                       estimate   lower upper odds_ratio     or_lower or_upper</span></span>
-<span><span class="co">#&gt;   &lt;chr&gt;                         &lt;dbl&gt;   &lt;dbl&gt; &lt;dbl&gt;      &lt;dbl&gt;        &lt;dbl&gt;    &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 phenotypeLate, slow         -0.330   -0.772 0.212      0.719 0.462            1.24</span></span>
-<span><span class="co">#&gt; 2 phenotypeAverage            -0.0889 -12.9   0.871      0.915 0.00000259       2.39</span></span>
-<span><span class="co">#&gt; 3 phenotypeTall, early, fast   1.80     0.677 3.11       6.04  1.97            22.5 </span></span>
-<span><span class="co">#&gt; 4 phenotypeLate, slow 1       -0.736  -16.2   1.26       0.479 0.0000000896     3.52</span></span></code></pre></div>
+<span><span class="co">#&gt;   term                 estimate  lower   upper odds_ratio or_lower or_upper</span></span>
+<span><span class="co">#&gt;   &lt;chr&gt;                   &lt;dbl&gt;  &lt;dbl&gt;   &lt;dbl&gt;      &lt;dbl&gt;    &lt;dbl&gt;    &lt;dbl&gt;</span></span>
+<span><span class="co">#&gt; 1 phenotypeEarly, fast    0.896  0.203  1.73        2.45     1.23     5.66 </span></span>
+<span><span class="co">#&gt; 2 phenotypeSlow          -0.147 -0.553  0.373       0.863    0.575    1.45 </span></span>
+<span><span class="co">#&gt; 3 phenotypeAverage 1      0.126 -0.454  0.716       1.13     0.635    2.05 </span></span>
+<span><span class="co">#&gt; 4 phenotypeLate, slow    -0.495 -1.08  -0.0356      0.610    0.340    0.965</span></span></code></pre></div>
 <p>The largest phenotype is the reference. For a continuous outcome
 <code>estimate</code> is the difference in mean late HAZ from the
 reference, and for a binary outcome the odds ratio is given with its
@@ -370,11 +373,11 @@ lower bound.</p>
 <span><span class="co">#&gt; # A tibble: 5 x 5</span></span>
 <span><span class="co">#&gt;   error_sd_cm from_band n_transitions observed_moves_pct false_moves_pct</span></span>
 <span><span class="co">#&gt;         &lt;dbl&gt; &lt;fct&gt;             &lt;int&gt;              &lt;dbl&gt;           &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1           1 Very low           1932               40.5            51.3</span></span>
-<span><span class="co">#&gt; 2           1 Low                3918               46.8            60.1</span></span>
+<span><span class="co">#&gt; 1           1 Very low           1931               40.4            51.2</span></span>
+<span><span class="co">#&gt; 2           1 Low                3919               46.8            60.1</span></span>
 <span><span class="co">#&gt; 3           1 Middle            20104               17.6            53.0</span></span>
 <span><span class="co">#&gt; 4           1 High               6810               45.1            53.6</span></span>
-<span><span class="co">#&gt; 5           1 Very high          4290               28.5            53.8</span></span></code></pre></div>
+<span><span class="co">#&gt; 5           1 Very high          4290               28.5            53.7</span></span></code></pre></div>
 <p><code>false_moves_pct</code> is the share of observed band changes in
 which the child’s error-free band did not change. It rises quickly with
 measurement error. By starting band, children in the narrow bands next
@@ -521,8 +524,8 @@ here it is fitted to a random 2,000 children.</p>
 </h2>
 <div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">spurt</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/wgh_flow_pubertal_spurt.html">wgh_flow_pubertal_spurt</a></span><span class="op">(</span><span class="va">long</span><span class="op">)</span></span>
-<span><span class="co">#&gt; SITAR fitted to a random 1000 of 1433 children (run mode "dev").</span></span>
-<span><span class="co">#&gt; SITAR fitted to a random 1000 of 1203 children (run mode "dev").</span></span>
+<span><span class="co">#&gt; SITAR fitted to a random 1000 of 2245 children (run mode "dev").</span></span>
+<span><span class="co">#&gt; SITAR fitted to a random 1000 of 1968 children (run mode "dev").</span></span>
 <span><span class="va">pheno</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/wgh_flow_growth_phenotypes.html">wgh_flow_growth_phenotypes</a></span><span class="op">(</span><span class="va">long</span>, spurt <span class="op">=</span> <span class="va">spurt</span><span class="op">)</span></span>
 <span><span class="va">pheno</span></span>
 <span><span class="co">#&gt; </span></span>
@@ -537,21 +540,19 @@ here it is fitted to a random 2,000 children.</p>
 <span><span class="co">#&gt; # A tibble: 2 x 6</span></span>
 <span><span class="co">#&gt;   sex        G model ari_median ari_lower ari_upper</span></span>
 <span><span class="co">#&gt;   &lt;chr&gt;  &lt;int&gt; &lt;chr&gt;      &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 Male       4 EVV        0.567     0.195     0.754</span></span>
-<span><span class="co">#&gt; 2 Female     5 VVV        0.420     0.178     0.548</span></span>
+<span><span class="co">#&gt; 1 Male       3 EVV        0.603     0.250     0.820</span></span>
+<span><span class="co">#&gt; 2 Female     5 VVV        0.370     0.260     0.509</span></span>
 <span><span class="va">outcomes</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/wgh_flow_phenotype_outcomes.html">wgh_flow_phenotype_outcomes</a></span><span class="op">(</span><span class="va">long</span>, phenotypes <span class="op">=</span> <span class="va">pheno</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Warning: Fewer than 5 outcome events in phenotype(s) Average, Late, slow 1: estimates are unstable.</span></span>
 <span><span class="va">outcomes</span><span class="op">$</span><span class="va">tables</span><span class="op">$</span><span class="va">phenotype_outcome</span></span>
-<span><span class="co">#&gt; # A tibble: 7 x 8</span></span>
-<span><span class="co">#&gt;   sex    term                       estimate   lower   upper odds_ratio    or_lower or_upper</span></span>
-<span><span class="co">#&gt;   &lt;chr&gt;  &lt;chr&gt;                         &lt;dbl&gt;   &lt;dbl&gt;   &lt;dbl&gt;      &lt;dbl&gt;       &lt;dbl&gt;    &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 Male   phenotypeAverage            -0.625   -1.41  -0.139       0.535 0.245          0.870</span></span>
-<span><span class="co">#&gt; 2 Male   phenotypeLate               -0.822  -14.4   -0.165       0.440 0.000000547    0.848</span></span>
-<span><span class="co">#&gt; 3 Male   phenotypeAverage 1           0.581   -0.298  0.745       1.79  0.742          2.11 </span></span>
-<span><span class="co">#&gt; 4 Female phenotypeLate, slow         -0.372   -0.801 -0.0286      0.689 0.449          0.972</span></span>
-<span><span class="co">#&gt; 5 Female phenotypeAverage            -0.0145  -1.10   0.895       0.986 0.333          2.45 </span></span>
-<span><span class="co">#&gt; 6 Female phenotypeTall, early, fast   1.73     1.21   3.39        5.65  3.35          29.8  </span></span>
-<span><span class="co">#&gt; 7 Female phenotypeLate, slow 1       -0.829  -15.5    0.614       0.436 0.000000188    1.85</span></span>
+<span><span class="co">#&gt; # A tibble: 6 x 8</span></span>
+<span><span class="co">#&gt;   sex    term                 estimate   lower  upper odds_ratio or_lower or_upper</span></span>
+<span><span class="co">#&gt;   &lt;chr&gt;  &lt;chr&gt;                   &lt;dbl&gt;   &lt;dbl&gt;  &lt;dbl&gt;      &lt;dbl&gt;    &lt;dbl&gt;    &lt;dbl&gt;</span></span>
+<span><span class="co">#&gt; 1 Male   phenotypeEarly, fast    0.231 -0.0979  0.771      1.26     0.907    2.16 </span></span>
+<span><span class="co">#&gt; 2 Male   phenotypeAverage        0.182  0.182   0.611      1.20     1.20     1.84 </span></span>
+<span><span class="co">#&gt; 3 Female phenotypeEarly, fast    0.887  0.904   1.37       2.43     2.47     3.94 </span></span>
+<span><span class="co">#&gt; 4 Female phenotypeSlow          -0.144 -0.366   0.127      0.866    0.693    1.14 </span></span>
+<span><span class="co">#&gt; 5 Female phenotypeAverage 1      0.293  0.199   0.997      1.34     1.22     2.71 </span></span>
+<span><span class="co">#&gt; 6 Female phenotypeLate, slow    -0.459 -0.559  -0.153      0.632    0.572    0.858</span></span>
 <span><span class="va">canal</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/wgh_flow_canalization.html">wgh_flow_canalization</a></span><span class="op">(</span><span class="va">v</span><span class="op">)</span></span>
 <span><span class="co">#&gt; boundary (singular) fit: see help('isSingular')</span></span>
 <span><span class="va">canal</span></span>
@@ -573,13 +574,12 @@ here it is fitted to a random 2,000 children.</p>
 <div class="figure">
 <p><img src="figures/pheno-flow-phenotypes-1.png" alt="Mean HAZ trajectory of each phenotype in girls"></p>
 </div>
-<p>In the simulated girls, the tall, early and fast phenotype has higher
-odds of overweight or obesity in late adolescence than the reference
-phenotype, the kind of link examined on the growth side of [2]. With
-your own data, pass the outcome table as <code>outcome_data</code> (one
-row per child with <code>id</code> and the outcome) and the flow also
-estimates how much of the timing effect passes through late-adolescent
-BMI.</p>
+<p>In the simulated girls, the early, fast phenotype has higher odds of
+overweight or obesity in late adolescence than the reference phenotype,
+the kind of link examined on the growth side of [2]. With your own data,
+pass the outcome table as <code>outcome_data</code> (one row per child
+with <code>id</code> and the outcome) and the flow also estimates how
+much of the timing effect passes through late-adolescent BMI.</p>
 </div>
 <div class="section level2">
 <h2 id="where-to-go-next">Where to go next<a class="anchor" aria-label="anchor" href="#where-to-go-next"></a>

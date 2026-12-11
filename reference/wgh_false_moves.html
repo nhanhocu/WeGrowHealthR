@@ -23,7 +23,7 @@ Chapter 12)."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">WeGrowHealthR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -37,6 +37,7 @@ Chapter 12)."></head><body>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/getting-started.html">Getting started with WeGrowHealthR</a></li>
     <li><a class="dropdown-item" href="../articles/growth-curves.html">SITAR growth curves and the pubertal growth spurt</a></li>
     <li><a class="dropdown-item" href="../articles/growth-distributions.html">Growth distributions: quantile models, growth inequality and conditional references</a></li>
+    <li><a class="dropdown-item" href="../articles/monitoring.html">Monitoring individual growth: conditional gain, thrive lines and adaptive charts</a></li>
     <li><a class="dropdown-item" href="../articles/parallel-computing.html">Parallel computing</a></li>
     <li><a class="dropdown-item" href="../articles/phenotypes-states.html">Growth phenotypes, canalization and multistate models</a></li>
     <li><a class="dropdown-item" href="../articles/prediction.html">Predicting late-adolescent height and explaining predictions</a></li>
@@ -44,6 +45,7 @@ Chapter 12)."></head><body>
     <li><a class="dropdown-item" href="../articles/simulated-data.html">The simulated teaching cohorts</a></li>
     <li><a class="dropdown-item" href="../articles/trajectories.html">Prepubertal BMI and the height trajectory</a></li>
     <li><a class="dropdown-item" href="../articles/trends-malnutrition.html">Secular trends, prevalence and the double burden of malnutrition</a></li>
+    <li><a class="dropdown-item" href="../articles/weight-transitions.html">Weight-status transitions: incidence, persistence and remission</a></li>
   </ul></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
@@ -150,19 +152,19 @@ would create, which is a lower bound for the real share.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 3 × 6</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   error_sd_cm n_transitions persistence_pct observed_moves_pct false_moves_pct</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>         <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>         <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>           <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>              <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>           <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span>         0.5          <span style="text-decoration: underline;">3</span>697            78.0               22.0            36.1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">2</span>         1            <span style="text-decoration: underline;">3</span>697            71.7               28.3            55.9</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span>         0.5          <span style="text-decoration: underline;">3</span>697            78.0               22.0            36.2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">2</span>         1            <span style="text-decoration: underline;">3</span>697            71.7               28.3            56.0</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">3</span>         1.5          <span style="text-decoration: underline;">3</span>697            65.3               34.7            64.1</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 1 more variable: missed_moves_pct &lt;dbl&gt;</span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/attr.html" class="external-link">attr</a></span><span class="op">(</span><span class="va">fm</span>, <span class="st">"by_band"</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 15 × 5</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    error_sd_cm from_band n_transitions observed_moves_pct false_moves_pct</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>          <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;fct&gt;</span>             <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>              <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>           <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 1</span>         0.5 Very low            154               40.9            39.7</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 2</span>         1   Very low            158               41.8            48.5</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 1</span>         0.5 Very low            154               40.9            41.3</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 2</span>         1   Very low            157               41.4            49.2</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 3</span>         1.5 Very low            170               50.6            64.0</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 4</span>         0.5 Low                 348               37.9            42.4</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 5</span>         1   Low                 369               47.7            67.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 5</span>         1   Low                 370               47.6            67.0</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 6</span>         1.5 Low                 388               55.9            70.5</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 7</span>         0.5 Middle             <span style="text-decoration: underline;">2</span>033               14.4            35.6</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 8</span>         1   Middle             <span style="text-decoration: underline;">2</span>010               18.1            49.0</span>

@@ -382,7 +382,7 @@ trends
 malnutrition <- wgh_flow_malnutrition_trends(v)
 malnutrition
 #> 
-#> -- Stunting, thinness, obesity and double burden (Ho et al. 2026, medRxiv 2026.07.26.26358982) --
+#> -- Stunting, thinness, obesity and double burden (Ho et al. 2027, J Prev Med Public Health, in press) --
 #> 
 #> Tables (6): table1, prevalence_by_year, trend_tests, gee_odds_ratios, double_burden, median_by_site
 #> Figures (4): fig_trends, fig_status_bars, fig_dbm_heatmap, fig_or_forest
@@ -431,8 +431,9 @@ and
     growth of Vietnamese children. Scientific Reports. 2026;16:7515.
     <https://doi.org/10.1038/s41598-026-37210-w>
 
-2.  Ho NT, Hermiston M, Nguyen MA, Nguyen QV, Dao AQ, Tran CTL, Le HTM,
+2.  Ho NT, Hermiston ML, Nguyen MA, Nguyen QV, Dao AQ, Tran CTL, Le HTM,
     Pham TV, Phung LT, Nguyen HT, Nguyen QN, Phung LN, Do CT, Pham AN.
     Stunting, thinness, obesity, and double burden of malnutrition in
-    Vietnamese urban children. medRxiv. 2026. 2026.07.26.26358982.
+    Vietnamese urban children. Journal of Preventive Medicine & Public
+    Health. 2027;60(2). In press. Preprint: medRxiv 2026.07.26.26358982.
     <https://doi.org/10.64898/2026.07.26.26358982>

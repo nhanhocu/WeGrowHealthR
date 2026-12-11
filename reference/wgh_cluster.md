@@ -65,15 +65,15 @@ if (requireNamespace("mclust", quietly = TRUE)) {
 #>    model     G   value
 #>    <chr> <int>   <dbl>
 #>  1 EII       1 -18520.
-#>  2 EII       2 -18509.
-#>  3 EII       3 -18528.
-#>  4 EII       4 -18547.
-#>  5 EII       5 -18502.
+#>  2 EII       2 -18511.
+#>  3 EII       3 -18534.
+#>  4 EII       4 -18479.
+#>  5 EII       5 -18497.
 #>  6 VII       1 -18520.
 #>  7 VII       2 -18492.
-#>  8 VII       3 -18493.
-#>  9 VII       4 -18493.
-#> 10 VII       5 -18529.
+#>  8 VII       3 -18494.
+#>  9 VII       4 -18498.
+#> 10 VII       5 -18524.
 #> # ℹ 60 more rows
 # }
 ```

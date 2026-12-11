@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">WeGrowHealthR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -35,6 +35,7 @@
 <li><a class="dropdown-item" href="../articles/getting-started.html">Getting started with WeGrowHealthR</a></li>
     <li><a class="dropdown-item" href="../articles/growth-curves.html">SITAR growth curves and the pubertal growth spurt</a></li>
     <li><a class="dropdown-item" href="../articles/growth-distributions.html">Growth distributions: quantile models, growth inequality and conditional references</a></li>
+    <li><a class="dropdown-item" href="../articles/monitoring.html">Monitoring individual growth: conditional gain, thrive lines and adaptive charts</a></li>
     <li><a class="dropdown-item" href="../articles/parallel-computing.html">Parallel computing</a></li>
     <li><a class="dropdown-item" href="../articles/phenotypes-states.html">Growth phenotypes, canalization and multistate models</a></li>
     <li><a class="dropdown-item" href="../articles/prediction.html">Predicting late-adolescent height and explaining predictions</a></li>
@@ -42,6 +43,7 @@
     <li><a class="dropdown-item" href="../articles/simulated-data.html">The simulated teaching cohorts</a></li>
     <li><a class="dropdown-item" href="../articles/trajectories.html">Prepubertal BMI and the height trajectory</a></li>
     <li><a class="dropdown-item" href="../articles/trends-malnutrition.html">Secular trends, prevalence and the double burden of malnutrition</a></li>
+    <li><a class="dropdown-item" href="../articles/weight-transitions.html">Weight-status transitions: incidence, persistence and remission</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
@@ -512,7 +514,7 @@ failed or skipped, with the reason).</p>
 <code class="sourceCode R"><span><span class="va">rep</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/wgh_flow_malnutrition_trends.html">wgh_flow_malnutrition_trends</a></span><span class="op">(</span><span class="va">growdat</span>, mode <span class="op">=</span> <span class="st">"dev"</span><span class="op">)</span></span>
 <span><span class="va">rep</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; ── <span style="font-weight: bold;">Stunting, thinness, obesity and double burden (Ho et al. 2026, medRxiv 2026.07.26.26358982)</span> ──</span></span>
+<span><span class="co">#&gt; ── <span style="font-weight: bold;">Stunting, thinness, obesity and double burden (Ho et al. 2027, J Prev Med Public Health, in press)</span> ──</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Tables (6): table1, prevalence_by_year, trend_tests, gee_odds_ratios,</span></span>
 <span><span class="co">#&gt; double_burden, median_by_site</span></span>
@@ -553,7 +555,7 @@ canalization and multistate models.</li>
 height and explaining predictions.</li>
 <li>
 <code><a href="../articles/simulated-data.html">vignette("simulated-data")</a></code> and
-<code><a href="../articles/reproducing-the-program.html">vignette("reproducing-the-program")</a></code>, which runs all 14
+<code><a href="../articles/reproducing-the-program.html">vignette("reproducing-the-program")</a></code>, which runs all 15
 study flows.</li>
 <li>
 <code><a href="../articles/parallel-computing.html">vignette("parallel-computing")</a></code>: running bootstraps,

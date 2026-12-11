@@ -4,7 +4,7 @@ Returns each child's size, timing and intensity with individual APHV and
 PHV and with labels that state the direction of each effect. In SITAR a
 negative `b` means earlier timing and a positive `c` means a faster,
 more intense spurt. (The original code of the SITAR pubertal spurt study
-(Ho et al. 2026, medRxiv 2026.07.26.26358986) labelled negative `c` as a
+(Ho et al. 2026, Front Endocrinol 17:1965300) labelled negative `c` as a
 fast spurt; use `legacy_c_labels = TRUE` only to reproduce that output.)
 
 ## Usage
@@ -27,7 +27,7 @@ wgh_sitar_effects(fit, early_cut = 0, legacy_c_labels = FALSE)
 - legacy_c_labels:
 
   Reproduce the labelling of `c` in the original analysis code of Ho et
-  al. (2026, medRxiv 2026.07.26.26358986).
+  al. (2026, Front Endocrinol 17:1965300).
 
 ## Value
 

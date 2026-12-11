@@ -8,7 +8,7 @@ relationship \$\$APHV_i = x_0 + b_0 + b_i + (APHV - x_0 - b_0) e^{-c_i},
 \\b_0\\ the fixed timing effect. This replaces both the per-child
 prediction loop of Book 1 Chapter 9 and the approximation `APHV + b_i`
 used in the original code of the SITAR pubertal spurt study (Ho et al.
-2026, medRxiv 2026.07.26.26358986), which ignores intensity. Nothing is
+2026, Front Endocrinol 17:1965300), which ignores intensity. Nothing is
 ever substituted when extraction fails: the function stops with an
 error.
 

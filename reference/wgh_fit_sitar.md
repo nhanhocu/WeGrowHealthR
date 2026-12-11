@@ -4,8 +4,8 @@ Fits a SuperImposition by Translation And Rotation model with
 [`sitar::sitar()`](https://rdrr.io/pkg/sitar/man/sitar.html), keeping
 every warning and returning `NULL` with the error message rather than
 stopping, so competing specifications can be compared (as
-`fit_sitar_safe()` did in the analysis code of Ho et al. 2026, medRxiv
-2026.07.26.26358986). Diagnostics are attached.
+`fit_sitar_safe()` did in the analysis code of Ho et al. 2026, Front
+Endocrinol 17:1965300). Diagnostics are attached.
 
 ## Usage
 

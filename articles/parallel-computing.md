@@ -226,8 +226,8 @@ wgh_parallel_info()
 
 1.  Ho NT. The age-varying association between BMI and height-for-age in
     Vietnamese schoolchildren: a sex-stratified quantile regression
-    study. medRxiv. 2026. 2026.09.08.26362487.
-    <https://doi.org/10.64898/2026.09.08.26362487>
+    study. Scientific Reports. 2026. In press. Preprint: medRxiv
+    2026.09.08.26362487. <https://doi.org/10.64898/2026.09.08.26362487>
 
 2.  Ho NT. Prepubertal body mass index reshapes the distribution of
     pubertal growth velocity in Vietnamese children: a SITAR-based

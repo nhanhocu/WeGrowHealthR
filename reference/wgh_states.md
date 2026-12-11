@@ -44,5 +44,5 @@ st <- wgh_states(growdat)
 table(st$band)
 #> 
 #>  Very low       Low    Middle      High Very high 
-#>       426       927      4766      1547       997 
+#>       426       927      4764      1549       997 
 ```

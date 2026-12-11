@@ -353,7 +353,7 @@ spurt <- wgh_flow_pubertal_spurt(v)
 #> SITAR fitted to a random 1000 of 2938 children (run mode "dev").
 spurt
 #> 
-#> -- Pubertal growth spurt by SITAR (Ho et al. 2026, medRxiv 2026.07.26.26358986) --
+#> -- Pubertal growth spurt by SITAR (Ho et al. 2026, Front Endocrinol 17:1965300) --
 #> 
 #> Tables (7): age_density, model_diagnostics, aphv_phv_population, individual_effects,
 #> individual_summary, timing_models, early_timing_logistic
@@ -459,9 +459,9 @@ plot(duration, "fig_duration_by_bmi", alpha = 0.4)
 ## References
 
 1.  Ho NT, Nguyen QV, Dao AQ, Tran CTL, Pham AN. Pubertal growth spurt
-    characteristics of Vietnamese urban schoolchildren: population and
-    individual level analysis using SITAR. medRxiv. 2026.
-    2026.07.26.26358986. <https://doi.org/10.64898/2026.07.26.26358986>
+    characteristics of Vietnamese urban schoolchildren: population- and
+    individual-level analysis using SITAR. Frontiers in Endocrinology.
+    2026;17:1965300. <https://doi.org/10.3389/fendo.2026.1965300>
 
 2.  Ho NT. Prepubertal body mass index reshapes the distribution of
     pubertal growth velocity in Vietnamese children: a SITAR-based

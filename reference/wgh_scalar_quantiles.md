@@ -65,7 +65,7 @@ wgh_scalar_quantiles(d, b ~ bmiz + sex, exposure = "bmiz", taus = c(0.1, 0.5, 0.
 #>   <chr>      <dbl>    <dbl>  <dbl>   <dbl>
 #> 1 quantile     0.1   -0.107 -0.128 -0.0915
 #> 2 quantile     0.5   -0.111 -0.121 -0.0918
-#> 3 quantile     0.9   -0.102 -0.122 -0.0687
-#> 4 OLS (mean)  NA     -0.110 -0.135 -0.0859
+#> 3 quantile     0.9   -0.102 -0.122 -0.0702
+#> 4 OLS (mean)  NA     -0.110 -0.135 -0.0858
 # }
 ```

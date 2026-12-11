@@ -41,7 +41,12 @@ The main arguments are:
 - `style`, the column names: `"book1"` (`pid`, `yearvisit`, `baz`) or
   `"book2"` (`pid`, `schoolyear`, `bmiz`),
 - `...`, single settings that override the preset, for example
-  `years = 2012:2025`.
+  `years = 2012:2025`. The sites of both presets open in 2018, so a
+  cohort followed from 2012 also needs
+  `site_open = c(Site1 = 2012, Site2 = 2012, Site3 = 2012)`. Without it,
+  `years = 2012:2025` adds no visits before 2018, and
+  [`wgh_simulate()`](https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_simulate.md)
+  says so in a message.
 
 The result is a list:
 
@@ -121,7 +126,7 @@ rr
 #>  8 Obesity, 5 to 18 y (%)          Male      22.9   18     28        22.2  TRUE 
 #>  9 Obesity, 5 to 18 y (%)          Fema…      6.7    4     10         5.94 TRUE 
 #> 10 Overweight or obesity, under 5… Male       9      5     14         9.42 TRUE 
-#> 11 Overweight or obesity, under 5… Fema…      5.1    2      9         4.31 TRUE 
+#> 11 Overweight or obesity, under 5… Fema…      5.1    2      9         4.33 TRUE 
 #> 12 Stunting, 5 to 18 y (%)         Male       0.7    0.2    2         0.47 TRUE 
 #> 13 Stunting, 5 to 18 y (%)         Fema…      1      0.2    2.5       0.31 TRUE 
 #> 14 Stunting, under 5 (%)           Male       3.2    1      7         4.19 TRUE 
@@ -265,5 +270,5 @@ attr(small, "provenance")[c("source", "n_children", "seed", "preset", "package_v
 #> [1] "wgh_like"
 #> 
 #> $package_version
-#> [1] "1.0.1"
+#> [1] "1.1.0"
 ```

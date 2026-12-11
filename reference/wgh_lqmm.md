@@ -8,7 +8,7 @@ fails, a convergence log, slopes of the exposure at stated ages by
 contrast and a child-level cluster bootstrap. Worker functions carry
 only what they need, which avoids the gigabyte-sized parallel exports
 documented in the BMI and height-for-age distribution study (Ho 2026,
-medRxiv 2026.09.08.26362487).
+Sci Rep, in press).
 
 ## Usage
 

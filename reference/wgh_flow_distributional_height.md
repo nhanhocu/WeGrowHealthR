@@ -1,4 +1,4 @@
-# Flow: BMI and the height-for-age distribution (Ho 2026, medRxiv 2026.09.08.26362487)
+# Flow: BMI and the height-for-age distribution (Ho 2026, Sci Rep, in press)
 
 Sex-stratified linear quantile mixed models of HAZ on BAZ with a natural
 spline of age and site, BAZ slopes at stated ages by contrast with a
@@ -34,8 +34,7 @@ wgh_flow_distributional_height(
 
 - engine:
 
-  `"lqmm"` (Ho 2026, medRxiv 2026.09.08.26362487) or `"rq"` (faster
-  pooled model).
+  `"lqmm"` (Ho 2026, Sci Rep, in press) or `"rq"` (faster pooled model).
 
 - sensitivity:
 
@@ -58,7 +57,7 @@ A
 rep <- wgh_flow_distributional_height(growdat, mode = "dev", engine = "rq")
 rep
 #> 
-#> ── BMI and the height-for-age distribution (Ho 2026, medRxiv 2026.09.08.26362487) ──
+#> ── BMI and the height-for-age distribution (Ho 2026, Sci Rep, in press) ──
 #> 
 #> Tables (6): mean_model_slopes_male, mean_model_slopes_female, quantile_slopes,
 #> heterogeneity, sex_difference, crossing

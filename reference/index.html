@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">WeGrowHealthR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -21,6 +21,7 @@
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/getting-started.html">Getting started with WeGrowHealthR</a></li>
     <li><a class="dropdown-item" href="../articles/growth-curves.html">SITAR growth curves and the pubertal growth spurt</a></li>
     <li><a class="dropdown-item" href="../articles/growth-distributions.html">Growth distributions: quantile models, growth inequality and conditional references</a></li>
+    <li><a class="dropdown-item" href="../articles/monitoring.html">Monitoring individual growth: conditional gain, thrive lines and adaptive charts</a></li>
     <li><a class="dropdown-item" href="../articles/parallel-computing.html">Parallel computing</a></li>
     <li><a class="dropdown-item" href="../articles/phenotypes-states.html">Growth phenotypes, canalization and multistate models</a></li>
     <li><a class="dropdown-item" href="../articles/prediction.html">Predicting late-adolescent height and explaining predictions</a></li>
@@ -28,6 +29,7 @@
     <li><a class="dropdown-item" href="../articles/simulated-data.html">The simulated teaching cohorts</a></li>
     <li><a class="dropdown-item" href="../articles/trajectories.html">Prepubertal BMI and the height trajectory</a></li>
     <li><a class="dropdown-item" href="../articles/trends-malnutrition.html">Secular trends, prevalence and the double burden of malnutrition</a></li>
+    <li><a class="dropdown-item" href="../articles/weight-transitions.html">Weight-status transitions: incidence, persistence and remission</a></li>
   </ul></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
@@ -796,6 +798,71 @@
         </dt>
         <dd>Quantile random forest for conditional growth predictions</dd>
       </dl></div><div class="section level2">
+      <h2 id="monitoring-individual-growth">Monitoring individual growth<a class="anchor" aria-label="anchor" href="#monitoring-individual-growth"></a></h2>
+
+
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="wgh_cohort_z_model.html">wgh_cohort_z_model()</a></code> <code><a href="wgh_cohort_z_model.html">wgh_cohort_z()</a></code>
+
+        </dt>
+        <dd>Cohort z-scores: standardise a reference z-score against your own cohort</dd>
+
+        <dt>
+
+          <code><a href="wgh_age_correlation.html">wgh_age_correlation()</a></code> <code><a href="wgh_age_correlation.html">wgh_r_between()</a></code>
+
+        </dt>
+        <dd>Correlation between z-scores at two ages</dd>
+
+        <dt>
+
+          <code><a href="wgh_conditional_gain.html">wgh_conditional_gain()</a></code>
+
+        </dt>
+        <dd>Conditional SDS gain</dd>
+
+        <dt>
+
+          <code><a href="wgh_monitor.html">wgh_monitor()</a></code>
+
+        </dt>
+        <dd>Monitor growth between consecutive visits</dd>
+
+        <dt>
+
+          <code><a href="wgh_thrive_lines.html">wgh_thrive_lines()</a></code>
+
+        </dt>
+        <dd>Thrive lines</dd>
+
+        <dt>
+
+          <code><a href="wgh_adaptive_chart.html">wgh_adaptive_chart()</a></code>
+
+        </dt>
+        <dd>Adaptive growth chart for one child</dd>
+
+        <dt>
+
+          <code><a href="wgh_curve_match.html">wgh_curve_match()</a></code>
+
+        </dt>
+        <dd>Curve matching: predicted quantiles from the most similar children</dd>
+
+        <dt>
+
+          <code><a href="wgh_flag_rates.html">wgh_flag_rates()</a></code>
+
+        </dt>
+        <dd>False alarms of two monitoring rules in healthy children</dd>
+      </dl></div><div class="section level2">
       <h2 id="phenotypes-states-and-transitions">Phenotypes, states and transitions<a class="anchor" aria-label="anchor" href="#phenotypes-states-and-transitions"></a></h2>
 
 
@@ -916,6 +983,64 @@
 
         </dt>
         <dd>How many band changes are measurement error?</dd>
+      </dl></div><div class="section level2">
+      <h2 id="weight-status-transitions">Weight-status transitions<a class="anchor" aria-label="anchor" href="#weight-status-transitions"></a></h2>
+
+
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="wgh_weight_states.html">wgh_weight_states()</a></code>
+
+        </dt>
+        <dd>Weight states from BMI-for-age z-scores</dd>
+
+        <dt>
+
+          <code><a href="wgh_confirm_states.html">wgh_confirm_states()</a></code>
+
+        </dt>
+        <dd>Confirmed states: remove single-visit changes</dd>
+
+        <dt>
+
+          <code><a href="wgh_msm_age_bands.html">wgh_msm_age_bands()</a></code>
+
+        </dt>
+        <dd>Age bands for piecewise-constant transition rates</dd>
+
+        <dt>
+
+          <code><a href="wgh_msm_age.html">wgh_msm_age()</a></code>
+
+        </dt>
+        <dd>Multistate model on the age scale with age-varying rates</dd>
+
+        <dt>
+
+          <code><a href="wgh_msm_probs.html">wgh_msm_probs()</a></code> <code><a href="wgh_msm_probs.html">wgh_weight_rates()</a></code> <code><a href="wgh_msm_probs.html">wgh_msm_years_in_state()</a></code>
+
+        </dt>
+        <dd>Transition probabilities, rates and years in state from an age-scale model</dd>
+
+        <dt>
+
+          <code><a href="wgh_msm_gap_check.html">wgh_msm_gap_check()</a></code>
+
+        </dt>
+        <dd>Check a multistate model against observed persistence by interval length</dd>
+
+        <dt>
+
+          <code><a href="wgh_landmark_risk.html">wgh_landmark_risk()</a></code> <code><a href="wgh_landmark_risk.html">plot(<i>&lt;wgh_landmark&gt;</i>)</a></code>
+
+        </dt>
+        <dd>Landmark risk chart: risk of a state some years ahead</dd>
       </dl></div><div class="section level2">
       <h2 id="prediction-evaluation-and-explanation">Prediction, evaluation and explanation<a class="anchor" aria-label="anchor" href="#prediction-evaluation-and-explanation"></a></h2>
 
@@ -1117,7 +1242,7 @@
           <code><a href="wgh_flow_distributional_height.html">wgh_flow_distributional_height()</a></code>
 
         </dt>
-        <dd>Flow: BMI and the height-for-age distribution (Ho 2026, medRxiv 2026.09.08.26362487)</dd>
+        <dd>Flow: BMI and the height-for-age distribution (Ho 2026, Sci Rep, in press)</dd>
 
         <dt>
 
@@ -1159,7 +1284,7 @@
           <code><a href="wgh_flow_malnutrition_trends.html">wgh_flow_malnutrition_trends()</a></code>
 
         </dt>
-        <dd>Flow: stunting, thinness, obesity and double burden (Ho et al. 2026, medRxiv 2026.07.26.26358982)</dd>
+        <dd>Flow: stunting, thinness, obesity and double burden (Ho et al. 2027, J Prev Med Public Health, in press)</dd>
 
         <dt>
 
@@ -1173,7 +1298,7 @@
           <code><a href="wgh_flow_pubertal_spurt.html">wgh_flow_pubertal_spurt()</a></code>
 
         </dt>
-        <dd>Flow: the pubertal growth spurt by SITAR (Ho et al. 2026, medRxiv 2026.07.26.26358986)</dd>
+        <dd>Flow: the pubertal growth spurt by SITAR (Ho et al. 2026, Front Endocrinol 17:1965300)</dd>
 
         <dt>
 
@@ -1195,6 +1320,13 @@
 
         </dt>
         <dd>Flow: prepubertal BMI and the distribution of pubertal velocity (Ho 2026, medRxiv 2026.09.04.26362313)</dd>
+
+        <dt>
+
+          <code><a href="wgh_flow_weight_transitions.html">wgh_flow_weight_transitions()</a></code>
+
+        </dt>
+        <dd>Flow: incidence, persistence and remission of overweight and obesity (Ho 2026, manuscript under review)</dd>
 
         <dt>
 
@@ -1388,6 +1520,13 @@
 
         </dt>
         <dd>Plot a SITAR growth curve</dd>
+
+        <dt>
+
+          <code><a href="wgh_landmark_risk.html">wgh_landmark_risk()</a></code> <code><a href="wgh_landmark_risk.html">plot(<i>&lt;wgh_landmark&gt;</i>)</a></code>
+
+        </dt>
+        <dd>Landmark risk chart: risk of a state some years ahead</dd>
       </dl></div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside></div>

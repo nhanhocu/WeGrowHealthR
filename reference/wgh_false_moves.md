@@ -95,19 +95,19 @@ fm
 #> # A tibble: 3 × 6
 #>   error_sd_cm n_transitions persistence_pct observed_moves_pct false_moves_pct
 #>         <dbl>         <int>           <dbl>              <dbl>           <dbl>
-#> 1         0.5          3697            78.0               22.0            36.1
-#> 2         1            3697            71.7               28.3            55.9
+#> 1         0.5          3697            78.0               22.0            36.2
+#> 2         1            3697            71.7               28.3            56.0
 #> 3         1.5          3697            65.3               34.7            64.1
 #> # ℹ 1 more variable: missed_moves_pct <dbl>
 attr(fm, "by_band")
 #> # A tibble: 15 × 5
 #>    error_sd_cm from_band n_transitions observed_moves_pct false_moves_pct
 #>          <dbl> <fct>             <int>              <dbl>           <dbl>
-#>  1         0.5 Very low            154               40.9            39.7
-#>  2         1   Very low            158               41.8            48.5
+#>  1         0.5 Very low            154               40.9            41.3
+#>  2         1   Very low            157               41.4            49.2
 #>  3         1.5 Very low            170               50.6            64.0
 #>  4         0.5 Low                 348               37.9            42.4
-#>  5         1   Low                 369               47.7            67.0
+#>  5         1   Low                 370               47.6            67.0
 #>  6         1.5 Low                 388               55.9            70.5
 #>  7         0.5 Middle             2033               14.4            35.6
 #>  8         1   Middle             2010               18.1            49.0

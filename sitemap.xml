@@ -7,6 +7,7 @@
 <url><loc>https://nhanhocu.github.io/WeGrowHealthR/articles/growth-curves.html</loc></url>
 <url><loc>https://nhanhocu.github.io/WeGrowHealthR/articles/growth-distributions.html</loc></url>
 <url><loc>https://nhanhocu.github.io/WeGrowHealthR/articles/index.html</loc></url>
+<url><loc>https://nhanhocu.github.io/WeGrowHealthR/articles/monitoring.html</loc></url>
 <url><loc>https://nhanhocu.github.io/WeGrowHealthR/articles/parallel-computing.html</loc></url>
 <url><loc>https://nhanhocu.github.io/WeGrowHealthR/articles/phenotypes-states.html</loc></url>
 <url><loc>https://nhanhocu.github.io/WeGrowHealthR/articles/prediction.html</loc></url>
@@ -14,6 +15,7 @@
 <url><loc>https://nhanhocu.github.io/WeGrowHealthR/articles/simulated-data.html</loc></url>
 <url><loc>https://nhanhocu.github.io/WeGrowHealthR/articles/trajectories.html</loc></url>
 <url><loc>https://nhanhocu.github.io/WeGrowHealthR/articles/trends-malnutrition.html</loc></url>
+<url><loc>https://nhanhocu.github.io/WeGrowHealthR/articles/weight-transitions.html</loc></url>
 <url><loc>https://nhanhocu.github.io/WeGrowHealthR/authors.html</loc></url>
 <url><loc>https://nhanhocu.github.io/WeGrowHealthR/index.html</loc></url>
 <url><loc>https://nhanhocu.github.io/WeGrowHealthR/news/index.html</loc></url>
@@ -34,9 +36,11 @@
 <url><loc>https://nhanhocu.github.io/WeGrowHealthR/reference/plot.wgh_sitar.html</loc></url>
 <url><loc>https://nhanhocu.github.io/WeGrowHealthR/reference/predict.wgh_condref.html</loc></url>
 <url><loc>https://nhanhocu.github.io/WeGrowHealthR/reference/theme_wgh.html</loc></url>
+<url><loc>https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_adaptive_chart.html</loc></url>
 <url><loc>https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_add_messiness.html</loc></url>
 <url><loc>https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_add_zscores.html</loc></url>
 <url><loc>https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_age_bands.html</loc></url>
+<url><loc>https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_age_correlation.html</loc></url>
 <url><loc>https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_age_density.html</loc></url>
 <url><loc>https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_aphv.html</loc></url>
 <url><loc>https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_benchmark.html</loc></url>
@@ -51,20 +55,24 @@
 <url><loc>https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_clean.html</loc></url>
 <url><loc>https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_cluster.html</loc></url>
 <url><loc>https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_cluster_neighbours.html</loc></url>
+<url><loc>https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_cohort_z_model.html</loc></url>
 <url><loc>https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_compare_groups.html</loc></url>
 <url><loc>https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_compare_models.html</loc></url>
 <url><loc>https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_compare_outputs.html</loc></url>
 <url><loc>https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_compare_references.html</loc></url>
+<url><loc>https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_conditional_gain.html</loc></url>
 <url><loc>https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_conditional_panel.html</loc></url>
 <url><loc>https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_condref.html</loc></url>
 <url><loc>https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_condref_centile.html</loc></url>
 <url><loc>https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_condref_compare.html</loc></url>
 <url><loc>https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_condref_cv.html</loc></url>
 <url><loc>https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_config.html</loc></url>
+<url><loc>https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_confirm_states.html</loc></url>
 <url><loc>https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_conformal.html</loc></url>
 <url><loc>https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_contrasts.html</loc></url>
 <url><loc>https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_crossing.html</loc></url>
 <url><loc>https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_curve_features.html</loc></url>
+<url><loc>https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_curve_match.html</loc></url>
 <url><loc>https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_data.html</loc></url>
 <url><loc>https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_data_access.html</loc></url>
 <url><loc>https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_dbm.html</loc></url>
@@ -83,6 +91,7 @@
 <url><loc>https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_fit_lms.html</loc></url>
 <url><loc>https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_fit_sitar.html</loc></url>
 <url><loc>https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_flag_biv.html</loc></url>
+<url><loc>https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_flag_rates.html</loc></url>
 <url><loc>https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_flextable.html</loc></url>
 <url><loc>https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_flow_canalization.html</loc></url>
 <url><loc>https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_flow_conditional_references.html</loc></url>
@@ -98,6 +107,7 @@
 <url><loc>https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_flow_secular_trends.html</loc></url>
 <url><loc>https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_flow_spurt_duration.html</loc></url>
 <url><loc>https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_flow_velocity_distribution.html</loc></url>
+<url><loc>https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_flow_weight_transitions.html</loc></url>
 <url><loc>https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_fmt_p.html</loc></url>
 <url><loc>https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_fpca.html</loc></url>
 <url><loc>https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_fpca_curves.html</loc></url>
@@ -106,6 +116,7 @@
 <url><loc>https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_hmm.html</loc></url>
 <url><loc>https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_icc.html</loc></url>
 <url><loc>https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_index_exposure.html</loc></url>
+<url><loc>https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_landmark_risk.html</loc></url>
 <url><loc>https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_leakage_check.html</loc></url>
 <url><loc>https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_link_outcome.html</loc></url>
 <url><loc>https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_lms_z.html</loc></url>
@@ -118,9 +129,14 @@
 <url><loc>https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_merge_measures.html</loc></url>
 <url><loc>https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_midline_decimal.html</loc></url>
 <url><loc>https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_min_visits.html</loc></url>
+<url><loc>https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_monitor.html</loc></url>
 <url><loc>https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_msm.html</loc></url>
+<url><loc>https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_msm_age.html</loc></url>
+<url><loc>https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_msm_age_bands.html</loc></url>
 <url><loc>https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_msm_check.html</loc></url>
 <url><loc>https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_msm_data.html</loc></url>
+<url><loc>https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_msm_gap_check.html</loc></url>
+<url><loc>https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_msm_probs.html</loc></url>
 <url><loc>https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_multinom_ci.html</loc></url>
 <url><loc>https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_name_phenotypes.html</loc></url>
 <url><loc>https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_paired_scores.html</loc></url>
@@ -180,6 +196,7 @@
 <url><loc>https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_targets.html</loc></url>
 <url><loc>https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_taus.html</loc></url>
 <url><loc>https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_test_heterogeneity.html</loc></url>
+<url><loc>https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_thrive_lines.html</loc></url>
 <url><loc>https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_transition_glmm.html</loc></url>
 <url><loc>https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_transition_matrix.html</loc></url>
 <url><loc>https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_transitions.html</loc></url>
@@ -190,6 +207,7 @@
 <url><loc>https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_validate_phenotypes.html</loc></url>
 <url><loc>https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_velocity_panel.html</loc></url>
 <url><loc>https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_visit_summary.html</loc></url>
+<url><loc>https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_weight_states.html</loc></url>
 <url><loc>https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_zscore.html</loc></url>
 <url><loc>https://nhanhocu.github.io/WeGrowHealthR/reference/who_lms.html</loc></url>
 </urlset>

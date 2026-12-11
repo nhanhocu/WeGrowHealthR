@@ -7,7 +7,11 @@ frozen and attached to the GitHub release of the package
 gets identical numbers whatever their R version. The file is downloaded
 and its checksum verified by default. When offline, or when
 `url = NULL`, the function regenerates the same cohort locally (which
-gives identical data on the same R version).
+gives identical measurements on the same R version). Since version
+1.1.0, the z-scores of the few visits within days of the second and
+fifth birthdays follow the corrected WHO length and height switch, so
+they can differ from the frozen file, made with version 1.0.1, by up to
+0.13.
 
 ## Usage
 
@@ -93,13 +97,13 @@ attr(small, "provenance")
 #> [1] "book2"
 #> 
 #> $package_version
-#> [1] "1.0.1"
+#> [1] "1.1.0"
 #> 
 #> $r_version
 #> [1] "4.6.2"
 #> 
 #> $time
-#> [1] "2026-11-16 08:20:09 UTC"
+#> [1] "2026-12-11 04:24:18 UTC"
 #> 
 # \donttest{
 growdat2 <- wgh_download()

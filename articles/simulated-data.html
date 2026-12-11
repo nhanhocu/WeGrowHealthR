@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">WeGrowHealthR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -35,6 +35,7 @@
 <li><a class="dropdown-item" href="../articles/getting-started.html">Getting started with WeGrowHealthR</a></li>
     <li><a class="dropdown-item" href="../articles/growth-curves.html">SITAR growth curves and the pubertal growth spurt</a></li>
     <li><a class="dropdown-item" href="../articles/growth-distributions.html">Growth distributions: quantile models, growth inequality and conditional references</a></li>
+    <li><a class="dropdown-item" href="../articles/monitoring.html">Monitoring individual growth: conditional gain, thrive lines and adaptive charts</a></li>
     <li><a class="dropdown-item" href="../articles/parallel-computing.html">Parallel computing</a></li>
     <li><a class="dropdown-item" href="../articles/phenotypes-states.html">Growth phenotypes, canalization and multistate models</a></li>
     <li><a class="dropdown-item" href="../articles/prediction.html">Predicting late-adolescent height and explaining predictions</a></li>
@@ -42,6 +43,7 @@
     <li><a class="dropdown-item" href="../articles/simulated-data.html">The simulated teaching cohorts</a></li>
     <li><a class="dropdown-item" href="../articles/trajectories.html">Prepubertal BMI and the height trajectory</a></li>
     <li><a class="dropdown-item" href="../articles/trends-malnutrition.html">Secular trends, prevalence and the double burden of malnutrition</a></li>
+    <li><a class="dropdown-item" href="../articles/weight-transitions.html">Weight-status transitions: incidence, persistence and remission</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
@@ -120,7 +122,11 @@ missing at random),</li>
 <code>bmiz</code>),</li>
 <li>
 <code>...</code>, single settings that override the preset, for
-example <code>years = 2012:2025</code>.</li>
+example <code>years = 2012:2025</code>. The sites of both presets open
+in 2018, so a cohort followed from 2012 also needs
+<code>site_open = c(Site1 = 2012, Site2 = 2012, Site3 = 2012)</code>.
+Without it, <code>years = 2012:2025</code> adds no visits before 2018,
+and <code><a href="../reference/wgh_simulate.html">wgh_simulate()</a></code> says so in a message.</li>
 </ul>
 <p>The result is a list:</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
@@ -205,7 +211,7 @@ simulated cohort and checks it against its band.</p>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;"> 8</span> Obesity, 5 to 18 y (%)          Male      22.9   18     28        22.2  TRUE </span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;"> 9</span> Obesity, 5 to 18 y (%)          Fema…      6.7    4     10         5.94 TRUE </span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">10</span> Overweight or obesity, under 5… Male       9      5     14         9.42 TRUE </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">11</span> Overweight or obesity, under 5… Fema…      5.1    2      9         4.31 TRUE </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">11</span> Overweight or obesity, under 5… Fema…      5.1    2      9         4.33 TRUE </span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">12</span> Stunting, 5 to 18 y (%)         Male       0.7    0.2    2         0.47 TRUE </span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">13</span> Stunting, 5 to 18 y (%)         Fema…      1      0.2    2.5       0.31 TRUE </span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">14</span> Stunting, under 5 (%)           Male       3.2    1      7         4.19 TRUE </span></span>
@@ -364,7 +370,7 @@ cohort locally. The result records where it came from in its
 <span><span class="co">#&gt; [1] "wgh_like"</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; $package_version</span></span>
-<span><span class="co">#&gt; [1] "1.0.1"</span></span></code></pre></div>
+<span><span class="co">#&gt; [1] "1.1.0"</span></span></code></pre></div>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

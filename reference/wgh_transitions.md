@@ -32,5 +32,5 @@ columns.
 ``` r
 tr <- wgh_transitions(wgh_states(growdat))
 mean(tr$persist)
-#> [1] 0.7838892
+#> [1] 0.7842793
 ```

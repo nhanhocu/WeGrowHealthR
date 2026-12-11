@@ -1,4 +1,4 @@
-# Flow: stunting, thinness, obesity and double burden (Ho et al. 2026, medRxiv 2026.07.26.26358982)
+# Flow: stunting, thinness, obesity and double burden (Ho et al. 2027, J Prev Med Public Health, in press)
 
 Prevalence of each indicator by sex and year, Cochran-Armitage trend
 tests, GEE logistic models of calendar trends within age groups,
@@ -36,7 +36,7 @@ A
 rep <- wgh_flow_malnutrition_trends(growdat, mode = "dev")
 rep
 #> 
-#> ── Stunting, thinness, obesity and double burden (Ho et al. 2026, medRxiv 2026.07.26.26358982) ──
+#> ── Stunting, thinness, obesity and double burden (Ho et al. 2027, J Prev Med Public Health, in press) ──
 #> 
 #> Tables (6): table1, prevalence_by_year, trend_tests, gee_odds_ratios,
 #> double_burden, median_by_site

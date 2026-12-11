@@ -43,8 +43,8 @@ wgh_canalization_summary(tr, by = "sex")
 #> # A tibble: 8 × 7
 #>   sex    age_block transitions persistence catch_up catch_down toward_median
 #>   <chr>  <chr>           <int>       <dbl>    <dbl>      <dbl>         <dbl>
-#> 1 Male   [0,5)             707        82.5    28.3       22.5          25.1 
-#> 2 Female [0,5)             598        77.6    54.1       18            36.6 
+#> 1 Male   [0,5)             707        82.6    28.3       22.4          25   
+#> 2 Female [0,5)             598        77.8    54.1       17.9          36.5 
 #> 3 Male   [5,9)             985        86.7    19.0       22.9          21.3 
 #> 4 Female [5,9)             830        71.4    78.7        5.36         15.9 
 #> 5 Male   [9,13)            667        70.8    46.0       10.3          21.4 

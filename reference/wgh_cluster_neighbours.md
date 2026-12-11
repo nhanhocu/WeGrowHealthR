@@ -45,6 +45,6 @@ if (requireNamespace("mclust", quietly = TRUE)) {
   attr(st, "summary")
 }
 #>      median  lower.2.5% upper.97.5% 
-#>  0.18185967 -0.02929395  0.32206234 
+#>  0.25773778  0.04172525  0.73636284 
 # }
 ```

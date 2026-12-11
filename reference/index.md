@@ -244,6 +244,28 @@
   [`predict(`*`<wgh_qrf>`*`)`](https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_quantile_forest.md)
   : Quantile random forest for conditional growth predictions
 
+## Monitoring individual growth
+
+- [`wgh_cohort_z_model()`](https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_cohort_z_model.md)
+  [`wgh_cohort_z()`](https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_cohort_z_model.md)
+  : Cohort z-scores: standardise a reference z-score against your own
+  cohort
+- [`wgh_age_correlation()`](https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_age_correlation.md)
+  [`wgh_r_between()`](https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_age_correlation.md)
+  : Correlation between z-scores at two ages
+- [`wgh_conditional_gain()`](https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_conditional_gain.md)
+  : Conditional SDS gain
+- [`wgh_monitor()`](https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_monitor.md)
+  : Monitor growth between consecutive visits
+- [`wgh_thrive_lines()`](https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_thrive_lines.md)
+  : Thrive lines
+- [`wgh_adaptive_chart()`](https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_adaptive_chart.md)
+  : Adaptive growth chart for one child
+- [`wgh_curve_match()`](https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_curve_match.md)
+  : Curve matching: predicted quantiles from the most similar children
+- [`wgh_flag_rates()`](https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_flag_rates.md)
+  : False alarms of two monitoring rules in healthy children
+
 ## Phenotypes, states and transitions
 
 - [`wgh_fpca()`](https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_fpca.md)
@@ -282,6 +304,28 @@
   : Hidden Markov model for misclassified growth bands
 - [`wgh_false_moves()`](https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_false_moves.md)
   : How many band changes are measurement error?
+
+## Weight-status transitions
+
+- [`wgh_weight_states()`](https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_weight_states.md)
+  : Weight states from BMI-for-age z-scores
+- [`wgh_confirm_states()`](https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_confirm_states.md)
+  : Confirmed states: remove single-visit changes
+- [`wgh_msm_age_bands()`](https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_msm_age_bands.md)
+  : Age bands for piecewise-constant transition rates
+- [`wgh_msm_age()`](https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_msm_age.md)
+  : Multistate model on the age scale with age-varying rates
+- [`wgh_msm_probs()`](https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_msm_probs.md)
+  [`wgh_weight_rates()`](https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_msm_probs.md)
+  [`wgh_msm_years_in_state()`](https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_msm_probs.md)
+  : Transition probabilities, rates and years in state from an age-scale
+  model
+- [`wgh_msm_gap_check()`](https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_msm_gap_check.md)
+  : Check a multistate model against observed persistence by interval
+  length
+- [`wgh_landmark_risk()`](https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_landmark_risk.md)
+  [`plot(`*`<wgh_landmark>`*`)`](https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_landmark_risk.md)
+  : Landmark risk chart: risk of a state some years ahead
 
 ## Prediction, evaluation and explanation
 
@@ -343,8 +387,8 @@
   : Flow: conditional growth references (Ho 2026, medRxiv
   2026.09.23.26363771)
 - [`wgh_flow_distributional_height()`](https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_flow_distributional_height.md)
-  : Flow: BMI and the height-for-age distribution (Ho 2026, medRxiv
-  2026.09.08.26362487)
+  : Flow: BMI and the height-for-age distribution (Ho 2026, Sci Rep, in
+  press)
 - [`wgh_flow_explain_prediction()`](https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_flow_explain_prediction.md)
   : Flow: explainable individual growth prediction (Ho 2026, manuscript
   under review)
@@ -361,14 +405,14 @@
   : Flow: prepubertal BMI and the height trajectory (Ho et al. 2026,
   medRxiv 2026.07.26.26358003)
 - [`wgh_flow_malnutrition_trends()`](https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_flow_malnutrition_trends.md)
-  : Flow: stunting, thinness, obesity and double burden (Ho et al. 2026,
-  medRxiv 2026.07.26.26358982)
+  : Flow: stunting, thinness, obesity and double burden (Ho et al. 2027,
+  J Prev Med Public Health, in press)
 - [`wgh_flow_phenotype_outcomes()`](https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_flow_phenotype_outcomes.md)
   : Flow: growth phenotypes and later outcomes, growth side (Ho 2026,
   manuscript in preparation)
 - [`wgh_flow_pubertal_spurt()`](https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_flow_pubertal_spurt.md)
-  : Flow: the pubertal growth spurt by SITAR (Ho et al. 2026, medRxiv
-  2026.07.26.26358986)
+  : Flow: the pubertal growth spurt by SITAR (Ho et al. 2026, Front
+  Endocrinol 17:1965300)
 - [`wgh_flow_secular_trends()`](https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_flow_secular_trends.md)
   : Flow: secular trends, prevalence and regional differences (Ho et al.
   2026, Sci Rep 16:7515)
@@ -378,6 +422,9 @@
 - [`wgh_flow_velocity_distribution()`](https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_flow_velocity_distribution.md)
   : Flow: prepubertal BMI and the distribution of pubertal velocity (Ho
   2026, medRxiv 2026.09.04.26362313)
+- [`wgh_flow_weight_transitions()`](https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_flow_weight_transitions.md)
+  : Flow: incidence, persistence and remission of overweight and obesity
+  (Ho 2026, manuscript under review)
 - [`wgh_use_pipeline()`](https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_use_pipeline.md)
   : Write a targets pipeline that chains the study flows
 
@@ -435,3 +482,6 @@
   : Plot SHAP explanations
 - [`plot(`*`<wgh_sitar>`*`)`](https://nhanhocu.github.io/WeGrowHealthR/reference/plot.wgh_sitar.md)
   : Plot a SITAR growth curve
+- [`wgh_landmark_risk()`](https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_landmark_risk.md)
+  [`plot(`*`<wgh_landmark>`*`)`](https://nhanhocu.github.io/WeGrowHealthR/reference/wgh_landmark_risk.md)
+  : Landmark risk chart: risk of a state some years ahead

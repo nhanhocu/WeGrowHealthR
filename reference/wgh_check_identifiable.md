@@ -1,11 +1,11 @@
 # Check SITAR random effects for non-identifiability
 
 Flags a model when any pair of random effects is correlated beyond a
-threshold. In the SITAR pubertal spurt study (Ho et al. 2026, medRxiv
-2026.07.26.26358986) an extended SITAR model fitted well but its `c` and
-`d` effects correlated at 0.998, and it reversed which girls were early
-maturers. The check works on both `sitar` and plain `nlme` objects (the
-original helper silently returned "cannot evaluate" for nlme).
+threshold. In the SITAR pubertal spurt study (Ho et al. 2026, Front
+Endocrinol 17:1965300) an extended SITAR model fitted well but its `c`
+and `d` effects correlated at 0.998, and it reversed which girls were
+early maturers. The check works on both `sitar` and plain `nlme` objects
+(the original helper silently returned "cannot evaluate" for nlme).
 
 ## Usage
 

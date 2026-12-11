@@ -6,14 +6,20 @@ frozen and attached to the GitHub release of the package
 gets identical numbers whatever their R version. The file is downloaded
 and its checksum verified by default. When offline, or when url = NULL,
 the function regenerates the same cohort locally (which gives identical
-data on the same R version)."><meta property="og:description" content="The full growdat2 cohort used in Book 2 is generated once with
+measurements on the same R version). Since version 1.1.0, the z-scores of
+the few visits within days of the second and fifth birthdays follow the
+corrected WHO length and height switch, so they can differ from the
+frozen file, made with version 1.0.1, by up to 0.13."><meta property="og:description" content="The full growdat2 cohort used in Book 2 is generated once with
 wgh_simulate(30000, preset = &quot;wgh_like&quot;, seed = 2026, style = &quot;book2&quot;),
 frozen and attached to the GitHub release of the package
 (https://github.com/nhanhocu/WeGrowHealthR/releases), so every reader
 gets identical numbers whatever their R version. The file is downloaded
 and its checksum verified by default. When offline, or when url = NULL,
 the function regenerates the same cohort locally (which gives identical
-data on the same R version)."></head><body>
+measurements on the same R version). Since version 1.1.0, the z-scores of
+the few visits within days of the second and fifth birthdays follow the
+corrected WHO length and height switch, so they can differ from the
+frozen file, made with version 1.0.1, by up to 0.13."></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -21,7 +27,7 @@ data on the same R version)."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">WeGrowHealthR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -35,6 +41,7 @@ data on the same R version)."></head><body>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/getting-started.html">Getting started with WeGrowHealthR</a></li>
     <li><a class="dropdown-item" href="../articles/growth-curves.html">SITAR growth curves and the pubertal growth spurt</a></li>
     <li><a class="dropdown-item" href="../articles/growth-distributions.html">Growth distributions: quantile models, growth inequality and conditional references</a></li>
+    <li><a class="dropdown-item" href="../articles/monitoring.html">Monitoring individual growth: conditional gain, thrive lines and adaptive charts</a></li>
     <li><a class="dropdown-item" href="../articles/parallel-computing.html">Parallel computing</a></li>
     <li><a class="dropdown-item" href="../articles/phenotypes-states.html">Growth phenotypes, canalization and multistate models</a></li>
     <li><a class="dropdown-item" href="../articles/prediction.html">Predicting late-adolescent height and explaining predictions</a></li>
@@ -42,6 +49,7 @@ data on the same R version)."></head><body>
     <li><a class="dropdown-item" href="../articles/simulated-data.html">The simulated teaching cohorts</a></li>
     <li><a class="dropdown-item" href="../articles/trajectories.html">Prepubertal BMI and the height trajectory</a></li>
     <li><a class="dropdown-item" href="../articles/trends-malnutrition.html">Secular trends, prevalence and the double burden of malnutrition</a></li>
+    <li><a class="dropdown-item" href="../articles/weight-transitions.html">Weight-status transitions: incidence, persistence and remission</a></li>
   </ul></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
@@ -68,7 +76,10 @@ frozen and attached to the GitHub release of the package
 gets identical numbers whatever their R version. The file is downloaded
 and its checksum verified by default. When offline, or when <code>url = NULL</code>,
 the function regenerates the same cohort locally (which gives identical
-data on the same R version).</p>
+measurements on the same R version). Since version 1.1.0, the z-scores of
+the few visits within days of the second and fifth birthdays follow the
+corrected WHO length and height switch, so they can differ from the
+frozen file, made with version 1.0.1, by up to 0.13.</p>
     </div>
 
     <div class="section level2">
@@ -156,13 +167,13 @@ for example <code><a href="wgh_flow_secular_trends.html">wgh_flow_secular_trends
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] "book2"</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $package_version</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "1.0.1"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "1.1.0"</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $r_version</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] "4.6.2"</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $time</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "2026-11-16 08:20:09 UTC"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "2026-12-11 04:24:18 UTC"</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-in"><span><span class="co"># \donttest{</span></span></span>
 <span class="r-in"><span><span class="va">growdat2</span> <span class="op">&lt;-</span> <span class="fu">wgh_download</span><span class="op">(</span><span class="op">)</span></span></span>
